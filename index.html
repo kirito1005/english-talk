@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <link rel="apple-touch-icon" href="mmng2.jpeg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Speak Pro">
+  <meta name="theme-color" id="metaThemeColor" content="#05070c">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2305070c'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='90' cy='90' r='62' fill='none' stroke='url(%23g)' stroke-width='10'/%3E%3Crect x='76' y='52' width='28' height='50' rx='14' fill='url(%23g)'/%3E%3Cpath d='M60 92 A30 30 0 0 0 120 92' fill='none' stroke='url(%23g)' stroke-width='9' stroke-linecap='round'/%3E%3Cline x1='90' y1='122' x2='90' y2='136' stroke='url(%23g)' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Speak Pro - AI英会話＆音読</title>
+
+  <!-- 白飛び完全防止: 最優先インラインスタイル -->
+  <style>
+    html, body {
+      background: #05070c;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+  </style>
+
+  <!-- 白飛び完全防止: 初回描画前に保存済みテーマと背景色を同期適用 -->
+  <script>
+    (function () {
+      var bgMap = {
+        dark: '#05070c',
+        chiikawa: '#FFF5F8',
+        usagi: '#FFFBE6',
+        pompom: '#FFF6CC',
+        violet: '#0a0716'
+      };
+      var savedTheme = 'dark';
+      try {
+        var raw = localStorage.getItem('speak_pro_v1_state');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.theme && bgMap[parsed.theme]) {
+            savedTheme = parsed.theme;
+          }
+        }
+      } catch (e) {}
+      var bg = bgMap[savedTheme] || '#05070c';
+      document.documentElement.dataset.theme = savedTheme;
+      document.documentElement.style.backgroundColor = bg;
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', bg);
+    })();
+  </script>
+
+  <style>
+    /* =========================================================
+       1. 着せ替えテーマ定義 (5種類・高コントラスト設計)
+       ========================================================= */
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #05070c;
+      --bg-card: #0e1422;
+      --bg-elevated: #172035;
+      --bg-input: #0a0e18;
+      --bg-header: rgba(5, 7, 12, 0.9);
+      --bg-nav: rgba(10, 14, 24, 0.95);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-main: #f3f6fc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #22d3ee;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(34, 211, 238, 0.15);
+      --accent-glow: rgba(34, 211, 238, 0.36);
+      --accent-text: #041016;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --bubble-ai: #151e32;
+      --bubble-user: #0f3a4a;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      color-scheme: dark;
+    }
+
+    [data-theme="chiikawa"] {
+      --bg-base: #FFF5F8;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #FFF9FB;
+      --bg-input: #FFF6FA;
+      --bg-header: rgba(255, 245, 248, 0.94);
+      --bg-nav: rgba(255, 255, 255, 0.96);
+      --border: #FFC4DA;
+      --border-strong: #FFA3C6;
+      --text-main: #4A333B;
+      --text-sub: #7D5A67;
+      --text-muted: #A6828F;
+      --accent: #FF6B9E;
+      --accent-2: #6BBBF7;
+      --accent-soft: rgba(255, 107, 158, 0.14);
+      --accent-glow: rgba(255, 107, 158, 0.34);
+      --accent-text: #FFFFFF;
+      --ok: #1D8F5A;
+      --ok-bg: rgba(29, 143, 90, 0.14);
+      --warn: #C97600;
+      --warn-bg: rgba(201, 118, 0, 0.14);
+      --bad: #D9385A;
+      --bad-bg: rgba(217, 56, 90, 0.14);
+      --bubble-ai: #FFF8FB;
+      --bubble-user: #FFE6F0;
+      --shadow-card: 0 8px 24px rgba(255, 107, 158, 0.13);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      color-scheme: light;
+    }
+
+    [data-theme="usagi"] {
+      --bg-base: #FFFBE6;
+      --bg-card: #FFFDF4;
+      --bg-elevated: #FFF5C7;
+      --bg-input: #FFFFFF;
+      --bg-header: rgba(255, 251, 230, 0.94);
+      --bg-nav: rgba(255, 253, 244, 0.96);
+      --border: #F5CE5B;
+      --border-strong: #E0AE24;
+      --text-main: #473524;
+      --text-sub: #7A6043;
+      --text-muted: #A38869;
+      --accent: #E69A00;
+      --accent-2: #FF6B3D;
+      --accent-soft: rgba(230, 154, 0, 0.16);
+      --accent-glow: rgba(255, 107, 61, 0.32);
+      --accent-text: #FFFFFF;
+      --ok: #1E8A4C;
+      --ok-bg: rgba(30, 138, 76, 0.14);
+      --warn: #B86B00;
+      --warn-bg: rgba(184, 107, 0, 0.14);
+      --bad: #D63C2E;
+      --bad-bg: rgba(214, 60, 46, 0.14);
+      --bubble-ai: #FFFDF2;
+      --bubble-user: #FFF0B3;
+      --shadow-card: 0 8px 24px rgba(230, 154, 0, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      color-scheme: light;
+    }
+
+    [data-theme="pompom"] {
+      --bg-base: #FFF6CC;
+      --bg-card: #FFFDF2;
+      --bg-elevated: #FFF0B3;
+      --bg-input: #FFFFFF;
+      --bg-header: rgba(255, 246, 204, 0.94);
+      --bg-nav: rgba(255, 253, 242, 0.96);
+      --border: #E5BF70;
+      --border-strong: #C2913E;
+      --text-main: #4A2E19;
+      --text-sub: #754E32;
+      --text-muted: #9E7758;
+      --accent: #6B3E1E;
+      --accent-2: #E5A500;
+      --accent-soft: rgba(107, 62, 30, 0.12);
+      --accent-glow: rgba(229, 165, 0, 0.36);
+      --accent-text: #FFFDF2;
+      --ok: #257F43;
+      --ok-bg: rgba(37, 127, 67, 0.14);
+      --warn: #B36A00;
+      --warn-bg: rgba(179, 106, 0, 0.14);
+      --bad: #C93B3B;
+      --bad-bg: rgba(201, 59, 59, 0.14);
+      --bubble-ai: #FFFDF4;
+      --bubble-user: #FDE79C;
+      --shadow-card: 0 8px 24px rgba(107, 62, 30, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      color-scheme: light;
+    }
+
+    [data-theme="violet"] {
+      --bg-base: #0a0716;
+      --bg-card: #140f29;
+      --bg-elevated: #1e163d;
+      --bg-input: #0d091c;
+      --bg-header: rgba(10, 7, 22, 0.9);
+      --bg-nav: rgba(14, 10, 30, 0.95);
+      --border: rgba(192, 132, 252, 0.16);
+      --border-strong: rgba(192, 132, 252, 0.34);
+      --text-main: #f5f3ff;
+      --text-sub: #a8a0cc;
+      --text-muted: #706799;
+      --accent: #a855f7;
+      --accent-2: #ec4899;
+      --accent-soft: rgba(168, 85, 247, 0.18);
+      --accent-glow: rgba(236, 72, 153, 0.4);
+      --accent-text: #ffffff;
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.16);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.16);
+      --bad: #fb7185;
+      --bad-bg: rgba(251, 113, 133, 0.16);
+      --bubble-ai: #1a1336;
+      --bubble-user: #3b1c5a;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      color-scheme: dark;
+    }
+
+    /* =========================================================
+       2. ベース & スプラッシュ画面
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    #appSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    #appSplash.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid var(--border);
+      border-top-color: var(--accent);
+      border-right-color: var(--accent-2);
+      box-shadow: 0 0 24px var(--accent-glow);
+      animation: spin 0.8s linear infinite;
+    }
+    .splash-label {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =========================================================
+       3. iPhone 16 ダイナミックアイランド完全回避ヘッダー
+       ========================================================= */
+    .safe-top-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: max(env(safe-area-inset-top, 0px), 14px);
+      background: var(--bg-base);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--bg-header);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 18px);
+      padding-bottom: 11px;
+      padding-left: 16px;
+      padding-right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media all and (display-mode: standalone) {
+      .app-header {
+        padding-top: calc(max(env(safe-area-inset-top, 0px), 52px) + 12px);
+      }
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mascot-badge {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px var(--accent-soft);
+      overflow: hidden;
+    }
+    .header-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .app-title {
+      font-size: 17px;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-tagline {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .theme-quick-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+    .theme-quick-btn:active { transform: scale(0.95); }
+
+    /* =========================================================
+       4. メイン・カード・ボタン・フォーム共通
+       ========================================================= */
+    .app-main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px calc(94px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.18s ease;
+    }
+    .tab-view.active { display: flex; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin: 2px 0 0;
+      line-height: 1.45;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 15px;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.13s ease, opacity 0.13s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+    }
+    .btn-danger {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1.5px solid color-mix(in srgb, var(--bad) 40%, transparent);
+    }
+    .btn-sm {
+      padding: 7px 11px;
+      min-height: 36px;
+      font-size: 12px;
+    }
+    .btn-xs {
+      padding: 5px 9px;
+      min-height: 30px;
+      font-size: 11px;
+    }
+    .btn-full { width: 100%; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-btn {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      border: none;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s ease;
+    }
+    .switch.on { background: var(--accent); }
+    .switch.on::after { transform: translateX(20px); }
+
+    /* =========================================================
+       5. TAB 1: 学習ルート（カリキュラム）
+       ========================================================= */
+    .progress-rail {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    .unit-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .unit-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .unit-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .unit-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0;
+    }
+    .unit-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .unit-tools {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mini-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-icon-btn.del { color: var(--bad); }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lesson-row {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.16s ease;
+    }
+    .lesson-row.done {
+      border-color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 9%, var(--bg-elevated));
+    }
+    .lesson-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .lesson-status-dot {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .lesson-row.done .lesson-status-dot {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+    .lesson-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .lesson-preview {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================
+       6. 3ステップ レッスン実行オーバーレイ
+       ========================================================= */
+    .full-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--bg-base);
+      display: none;
+      flex-direction: column;
+    }
+    .full-overlay.open { display: flex; }
+
+    .overlay-header {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+      padding-bottom: 10px;
+      padding-left: 14px;
+      padding-right: 14px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media all and (display-mode: standalone) {
+      .overlay-header {
+        padding-top: calc(max(env(safe-area-inset-top, 0px), 52px) + 10px);
+      }
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .step-pill {
+      padding: 7px 4px;
+      border-radius: 9px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bg-elevated);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .overlay-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .overlay-footer {
+      padding: 10px 14px max(env(safe-area-inset-bottom, 0px), 14px);
+      background: var(--bg-nav);
+      border-top: 1px solid var(--border);
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phrase-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .phrase-en {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+    .phrase-ja {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .phrase-tip {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 6px;
+      line-height: 1.5;
+      background: var(--bg-elevated);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .goal-bar {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .goal-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 3px 0;
+    }
+    .goal-item.hit {
+      color: var(--ok);
+      text-decoration: line-through;
+    }
+
+    /* =========================================================
+       7. TAB 2: 音読ドリル（単語色分けハイライト）
+       ========================================================= */
+    .read-target-box {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .read-ja {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .read-en {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.55;
+      word-break: break-word;
+      transition: filter 0.2s ease;
+    }
+    .read-en.blurred {
+      filter: blur(7px);
+      user-select: none;
+    }
+    .w-ok {
+      color: var(--ok);
+      background: var(--ok-bg);
+      padding: 1px 4px;
+      border-radius: 5px;
+      margin: 0 1px;
+      display: inline-block;
+    }
+    .w-miss {
+      color: var(--bad);
+      background: var(--bad-bg);
+      padding: 1px 4px;
+      border-radius: 5px;
+      margin: 0 1px;
+      display: inline-block;
+      text-decoration: underline wavy var(--bad);
+    }
+
+    .big-mic-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin: 14px auto 8px;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.15s ease;
+    }
+    .big-mic-btn.recording {
+      background: var(--bad);
+      color: #ffffff;
+      animation: pulseRing 1.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* =========================================================
+       8. TAB 3: 自由会話（チャット＆添削カード）
+       ========================================================= */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 220px;
+    }
+    .msg-wrap {
+      display: flex;
+      flex-direction: column;
+      max-width: 90%;
+    }
+    .msg-wrap.ai { align-self: flex-start; }
+    .msg-wrap.user { align-self: flex-end; align-items: flex-end; }
+
+    .bubble {
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+    .msg-wrap.ai .bubble {
+      background: var(--bubble-ai);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-wrap.user .bubble {
+      background: var(--bubble-user);
+      border-bottom-right-radius: 4px;
+      font-weight: 600;
+    }
+    .bubble-ja {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .correction-card {
+      margin-top: 6px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .corr-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .corr-badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .corr-badge.tip { background: var(--warn-bg); color: var(--warn); }
+    .corr-natural {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .corr-exp {
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .chat-composer {
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+      margin-top: 10px;
+    }
+    .hint-box {
+      margin-top: 10px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: none;
+    }
+    .hint-box.show { display: block; }
+    .hint-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+
+    /* =========================================================
+       9. TAB 4: 電話風ハンズフリーモード
+       ========================================================= */
+    .call-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: calc(100vh - 210px);
+      background: radial-gradient(circle at 50% 20%, var(--accent-soft), var(--bg-card) 72%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .call-screen.active { display: flex; }
+
+    .call-avatar-wrap {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .call-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      opacity: 0;
+    }
+    .call-screen[data-state="listening"] .call-pulse {
+      border-color: var(--ok);
+      animation: callWave 1.4s infinite;
+    }
+    .call-screen[data-state="speaking"] .call-pulse {
+      border-color: var(--accent);
+      animation: callWave 1.2s infinite;
+    }
+    .call-screen[data-state="thinking"] .call-pulse {
+      border-color: var(--warn);
+      animation: callWave 1.6s infinite;
+    }
+    @keyframes callWave {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+    .call-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      z-index: 2;
+    }
+    .call-state-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--bg-elevated);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+    }
+    .call-subtitles {
+      width: 100%;
+      max-height: 170px;
+      overflow-y: auto;
+      background: color-mix(in srgb, var(--bg-base) 75%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: left;
+      margin: 12px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .call-talk-btn {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 18px;
+      border: none;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+    .call-talk-btn.listening {
+      background: var(--ok);
+      color: #ffffff;
+    }
+    .call-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* =========================================================
+       10. TAB 5: 設定・テーマ・診断ログ
+       ========================================================= */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .theme-card {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text-main);
+    }
+    .theme-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .theme-preview-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .diag-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bad-bg);
+      border: 1.5px solid var(--bad);
+    }
+    .diag-box.show { display: block; }
+    .diag-pre {
+      margin: 6px 0 0;
+      padding: 9px;
+      border-radius: 8px;
+      background: #090c12;
+      color: #dbe4f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================
+       11. 5タブ ボトムナビ・モーダル・トースト
+       ========================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: var(--bg-nav);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding-top: 8px;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+    }
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 0;
+      font-family: inherit;
+    }
+    .nav-item svg { width: 21px; height: 21px; stroke-width: 2.2; }
+    .nav-item.active { color: var(--accent); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: env(safe-area-inset-bottom, 0px);
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    #toast {
+      position: fixed;
+      top: calc(max(env(safe-area-inset-top, 0px), 24px) + 64px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 350;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- スプラッシュ画面 -->
+  <div id="appSplash" aria-hidden="true">
+    <div class="splash-ring"></div>
+    <div class="splash-label">Speak Pro</div>
+  </div>
+
+  <!-- iPhone 16 ダイナミックアイランド上部シールド -->
+  <div class="safe-top-shield"></div>
+
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="mascot-badge" id="headerMascot"></div>
+      <div class="header-titles">
+        <h1 class="app-title">Speak Pro</h1>
+        <div class="app-tagline" id="headerTagline">声に出して自然に身につける</div>
+      </div>
+    </div>
+    <button class="theme-quick-btn" onclick="openModal('themeModal')" aria-label="着せ替え">
+      <span>🎨</span><span>着せ替え</span>
+    </button>
+  </header>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: ルート (学習カリキュラム) ==================== -->
+    <section class="tab-view active" id="view-route">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:6px;">
+          <div>
+            <h2 class="card-title">学習ルート進捗</h2>
+            <p class="card-sub" id="routeProgressSub">0 / 0 レッスン完了</p>
+          </div>
+          <span style="font-size:20px; font-weight:900; color:var(--accent);" id="routeProgressPct">0%</span>
+        </div>
+        <div class="progress-rail"><div class="progress-fill" id="routeProgressFill" style="width:0%;"></div></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+          <button class="btn btn-primary btn-sm" onclick="openAiLessonModal()">✨ AIでレッスン作成</button>
+          <button class="btn btn-secondary btn-sm" onclick="openCourseModal()">＋ コース追加</button>
+        </div>
+      </div>
+
+      <div id="curriculumContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 音読 (音読ドリル) ==================== -->
+    <section class="tab-view" id="view-read">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">音読・シャドーイング</h2>
+            <p class="card-sub">まずはお手本を聞いて声に出す練習から始めましょう</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('aiReadModal')">✨ AI生成</button>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="readPackSelect">練習パックを選択</label>
+          <select id="readPackSelect" class="select" onchange="selectReadPack(this.value)"></select>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; color:var(--text-sub);">
+          <span id="readProgressLabel">1 / 5</span>
+          <button class="btn btn-secondary btn-xs" id="btnToggleBlur" onclick="toggleReadBlur()">英文を隠す (シャドーイング)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="read-target-box">
+          <div class="read-ja" id="readJaText">----</div>
+          <div class="read-en" id="readEnText">----</div>
+        </div>
+
+        <div style="display:flex; gap:6px; justify-content:center; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="playReadModel(1.0)">🔊 通常再生</button>
+          <button class="btn btn-secondary btn-sm" onclick="playReadModel(0.75)">🐢 ゆっくり</button>
+          <button class="btn btn-secondary btn-sm" onclick="saveCurrentReadToPhrasebook()">⭐ 保存</button>
+        </div>
+
+        <button class="big-mic-btn" id="readMicBtn" onclick="toggleReadMic()" aria-label="音読を録音">🎙</button>
+        <div style="text-align:center; font-size:12px; font-weight:800; color:var(--text-sub);" id="readMicStatus">タップして声に出して読んでみよう</div>
+
+        <div id="readResultBox" style="display:none; margin-top:12px; padding:12px; border-radius:12px; background:var(--bg-elevated); border:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:800; color:var(--text-sub);">認識結果</span>
+            <span style="font-size:15px; font-weight:900; color:var(--accent);" id="readAccuracyBadge">0%</span>
+          </div>
+          <div style="font-size:13px; color:var(--text-main);" id="readTranscriptText"></div>
+        </div>
+
+        <!-- 音声認識が使えない場合のフォールバック -->
+        <div style="margin-top:12px; display:flex; gap:6px;">
+          <input type="text" id="readFallbackInput" class="input" placeholder="マイクが使えない場合はここに入力して判定..." style="font-size:12px; padding:8px 10px;">
+          <button class="btn btn-secondary btn-sm" onclick="evaluateReadFallback()">判定</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+          <button class="btn btn-secondary btn-sm" onclick="stepReadIndex(-1)">◀ 前へ</button>
+          <button class="btn btn-primary btn-sm" onclick="stepReadIndex(1)">次へ ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 会話 (自由会話＆添削) ==================== -->
+    <section class="tab-view" id="view-chat">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2 class="card-title">自由会話＆リアルタイム添削</h2>
+            <p class="card-sub">話すたびに自然なネイティブ表現を提案します</p>
+          </div>
+          <button class="btn btn-secondary btn-xs" onclick="resetFreeChat()">リセット</button>
+        </div>
+        <div class="chip-row" id="chatScenarioChips"></div>
+        <div id="customChatBox" style="display:none; margin-top:10px;">
+          <input type="text" id="customChatPrompt" class="input" placeholder="例: 美容院で短くカットしてほしいと伝える場面" style="margin-bottom:6px;">
+          <button class="btn btn-primary btn-sm btn-full" onclick="applyCustomChatScenario()">この設定で開始</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chat-list" id="freeChatList"></div>
+
+        <div class="hint-box" id="freeHintBox">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; font-weight:900; color:var(--accent);">💡 返答ヒント（タップで入力）</span>
+            <button class="btn btn-secondary btn-xs" onclick="document.getElementById('freeHintBox').classList.remove('show')">閉じる</button>
+          </div>
+          <div id="freeHintList"></div>
+        </div>
+
+        <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-xs" id="btnFreeHint" onclick="fetchFreeChatHints()">💡 返答ヒントを見る</button>
+          <button class="btn btn-secondary btn-xs" id="btnFreeSummary" onclick="fetchFreeChatSummary()">📊 会話の総評</button>
+        </div>
+
+        <div class="chat-composer">
+          <button class="btn btn-secondary" id="freeMicBtn" style="min-width:46px; padding:0;" onclick="toggleFreeChatMic()" aria-label="音声入力">🎙</button>
+          <textarea id="freeChatInput" class="textarea" style="min-height:44px; max-height:110px; padding:10px;" placeholder="英語で話すか入力..."></textarea>
+          <button class="btn btn-primary" id="btnFreeSend" onclick="sendFreeChatMessage()">送信</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 電話 (電話風ハンズフリー会話) ==================== -->
+    <section class="tab-view" id="view-call">
+      <!-- 通話前セットアップ -->
+      <div class="card" id="callSetupCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">📞 電話風ハンズフリー会話</h2>
+            <p class="card-sub">実際の電話のように声だけで連続会話できます</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="callScenarioSelect">通話相手・シチュエーション</label>
+          <select id="callScenarioSelect" class="select" onchange="toggleCallCustomInput()">
+            <option value="friend">Alex（友達と日常トーク）</option>
+            <option value="cafe">Emma（カフェ・レストラン予約）</option>
+            <option value="hotel">Chris（ホテルフロント）</option>
+            <option value="coach">Sarah（英語コーチと雑談）</option>
+            <option value="custom">カスタム設定...</option>
+          </select>
+        </div>
+        <div class="field" id="callCustomField" style="display:none;">
+          <label for="callCustomInput">カスタムシチュエーション</label>
+          <input type="text" id="callCustomInput" class="input" placeholder="例: 海外の取引先と打ち合わせの日程調整">
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:13px; font-weight:800;">ハンズフリー自動連続</div>
+            <div style="font-size:11px; color:var(--text-sub);">AI発話が終わると自動でマイクを再開します</div>
+          </div>
+          <button type="button" class="switch on" id="swCallHandsfree" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="toggle-row">
+          <span style="font-size:13px; font-weight:800;">字幕を表示</span>
+          <button type="button" class="switch on" id="swCallSub" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="toggle-row">
+          <span style="font-size:13px; font-weight:800;">日本語訳を表示</span>
+          <button type="button" class="switch on" id="swCallJa" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <button class="btn btn-primary btn-full" style="margin-top:14px; min-height:52px; font-size:15px;" onclick="startPhoneCall()">
+          📞 通話を開始する
+        </button>
+      </div>
+
+      <!-- 通話中画面 -->
+      <div class="call-screen" id="callActiveScreen" data-state="idle">
+        <div style="width:100%;">
+          <div style="font-size:12px; font-weight:800; color:var(--text-sub);" id="callTimer">00:00</div>
+          <h2 style="font-size:22px; font-weight:900; margin:4px 0 2px;" id="callCallerName">Alex</h2>
+          <div style="font-size:12px; color:var(--text-sub);" id="callScenarioLabel">友達と日常トーク</div>
+          <div class="call-avatar-wrap">
+            <div class="call-pulse"></div>
+            <div class="call-avatar" id="callAvatarIcon">🧑‍🦱</div>
+          </div>
+          <span class="call-state-badge" id="callStateBadge">待機中</span>
+        </div>
+
+        <div class="call-subtitles" id="callSubtitlesBox"></div>
+
+        <div id="callHintOverlay" style="display:none; width:100%; background:var(--bg-card); border:1.5px solid var(--accent); border-radius:12px; padding:10px; margin-bottom:10px; text-align:left; font-size:12px;"></div>
+
+        <div style="width:100%;">
+          <button class="call-talk-btn" id="callTalkBtn" onclick="toggleCallMicAction()">🎙 タップして話す</button>
+          <div class="call-controls-grid">
+            <button class="btn btn-secondary btn-xs" onclick="toggleCallLiveSub()">字幕</button>
+            <button class="btn btn-secondary btn-xs" onclick="toggleCallLiveJa()">日本語</button>
+            <button class="btn btn-secondary btn-xs" onclick="fetchCallHint()">💡ヒント</button>
+            <button class="btn btn-secondary btn-xs" onclick="replayLastCallAi()">🔊再再生</button>
+          </div>
+          <button class="btn btn-danger btn-full" style="margin-top:10px;" onclick="endPhoneCall()">📞 通話を終了して添削を見る</button>
+        </div>
+      </div>
+
+      <!-- 通話後サマリー＆一括添削 -->
+      <div class="card" id="callSummaryCard" style="display:none;">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">📋 通話ログ＆まとめて添削</h2>
+            <p class="card-sub" id="callSummaryMeta">お疲れさまでした！</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="closeCallSummary()">戻る</button>
+        </div>
+        <div id="callSummaryContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 設定・フレーズ帳・Anki連携 ==================== -->
+    <section class="tab-view" id="view-settings">
+      <!-- マイフレーズ帳 & Anki Pro連携 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">⭐ マイフレーズ帳 &amp; Anki Pro連携</h2>
+            <p class="card-sub" id="phraseCountSub">0 件保存済み（TSVでAnki Proへ一括取込可）</p>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+          <button class="btn btn-primary btn-sm" onclick="copyAnkiTsv()">📋 Anki用TSVコピー</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportAnkiTsvFile()">📥 TSV書き出し</button>
+        </div>
+        <div id="phrasebookList" style="max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- Gemini API 設定 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🔑 Gemini API 設定</h2>
+            <p class="card-sub">AQ.キー / AIzaキー両対応（初期: gemini-3.5-flash-lite）</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="apiKeyInput">APIキー</label>
+          <div style="display:flex; gap:8px;">
+            <input type="password" id="apiKeyInput" class="input" placeholder="AQ. または AIza から始まるキー" autocomplete="off" spellcheck="false">
+            <button class="btn btn-secondary btn-sm" type="button" id="btnToggleKey" onclick="toggleKeyVis()">表示</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="endpointSelect">接続エンドポイント</label>
+          <select id="endpointSelect" class="select">
+            <option value="aistudio">Google AI Studio（優先・推奨）</option>
+            <option value="auto">自動判定（AQ.→Vertex / AIza→AI Studio）</option>
+            <option value="vertex">Vertex AI（aiplatform.googleapis.com）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="modelSelect">使用モデル</label>
+          <select id="modelSelect" class="select" onchange="onModelPresetChange()">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（推奨）</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="custom">手入力...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="manualModelInput">モデル名（手入力可）</label>
+          <input type="text" id="manualModelInput" class="input" placeholder="gemini-3.5-flash-lite">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-secondary" onclick="saveApiSettings()">保存</button>
+          <button class="btn btn-primary" id="btnTestApi" onclick="testApiConnection()">接続テスト</button>
+        </div>
+        <div class="diag-box" id="settingsDiag">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; font-weight:800; color:var(--bad);">接続エラー詳細</span>
+            <button class="btn btn-secondary btn-xs" onclick="copyLastDiag()">エラー詳細をコピー</button>
+          </div>
+          <div style="font-size:12px; margin-top:6px; font-weight:700;" id="settingsDiagHint"></div>
+          <pre class="diag-pre" id="settingsDiagPre"></pre>
+        </div>
+      </div>
+
+      <!-- 音声・学習設定 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🔊 音声・学習設定</h2>
+            <p class="card-sub">iPhoneの「設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語」で拡張音声（Samantha拡張 / Siri等）を無料DLするとさらに自然になります</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="voiceSelect">英語の音声</label>
+          <select id="voiceSelect" class="select" onchange="saveVoiceSettings()"></select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div class="field" style="margin:0;">
+            <label for="speechRateSelect">読み上げ速度</label>
+            <select id="speechRateSelect" class="select" onchange="saveVoiceSettings()">
+              <option value="0.75">0.75x (ゆっくり)</option>
+              <option value="0.85">0.85x (やや遅め)</option>
+              <option value="1.0">1.0x (標準)</option>
+              <option value="1.15">1.15x (速め)</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="levelSelect">標準英語レベル</label>
+            <select id="levelSelect" class="select" onchange="saveVoiceSettings()">
+              <option value="初級">初級（中学英語）</option>
+              <option value="中級">中級（日常〜仕事）</option>
+              <option value="上級">上級（ネイティブ表現）</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span style="font-size:13px; font-weight:800;">AIの返答を自動で音声再生</span>
+          <button type="button" class="switch" id="swAutoSpeak" onclick="toggleSettingSwitch('autoSpeak')"></button>
+        </div>
+        <div class="toggle-row">
+          <span style="font-size:13px; font-weight:800;">会話に日本語訳を表示</span>
+          <button type="button" class="switch" id="swShowJa" onclick="toggleSettingSwitch('showJa')"></button>
+        </div>
+      </div>
+
+      <!-- 着せ替え -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🎨 着せ替えテーマ</h2>
+        </div>
+        <div class="theme-grid" id="settingsThemeGrid"></div>
+      </div>
+
+      <!-- データ管理 -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">💾 データ管理</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">JSON保存</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            JSON復元
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importJsonBackup(event)">
+          </label>
+        </div>
+        <button class="btn btn-danger btn-full btn-sm" onclick="openModal('resetModal')">カリキュラムを初期状態に戻す</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5タブ ボトムナビゲーション -->
+  <nav class="bottom-nav" aria-label="メインナビゲーション">
+    <button class="nav-item active" data-tab="route" onclick="switchTab('route')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19h16"/><path d="M4 5h6v6H4z"/><path d="M14 13h6v6h-6z"/><path d="M10 8h4a2 2 0 0 1 2 2v3"/></svg>
+      <span>ルート</span>
+    </button>
+    <button class="nav-item" data-tab="read" onclick="switchTab('read')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      <span>音読</span>
+    </button>
+    <button class="nav-item" data-tab="chat" onclick="switchTab('chat')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>会話</span>
+    </button>
+    <button class="nav-item" data-tab="call" onclick="switchTab('call')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>電話</span>
+    </button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>設定</span>
+    </button>
+  </nav>
+
+  <!-- ==================== 3ステップ レッスン実行オーバーレイ ==================== -->
+  <div class="full-overlay" id="lessonOverlay">
+    <div class="overlay-header">
+      <button class="btn btn-secondary btn-sm" onclick="closeLessonOverlay()">← 戻る</button>
+      <div style="font-size:14px; font-weight:900; flex:1; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="loTitle">レッスン</div>
+      <button class="btn btn-secondary btn-sm" onclick="completeCurrentLesson()">✅ 完了</button>
+    </div>
+    <div class="step-tabs">
+      <button class="step-pill active" id="stepTab1" onclick="switchLessonStep(1)">1. フレーズ解説</button>
+      <button class="step-pill" id="stepTab2" onclick="switchLessonStep(2)">2. 音読ドリル</button>
+      <button class="step-pill" id="stepTab3" onclick="switchLessonStep(3)">3. 実践会話</button>
+    </div>
+    <div class="overlay-body" id="lessonStepBody"></div>
+    <div class="overlay-footer" id="lessonStepFooter"></div>
+  </div>
+
+  <!-- ==================== モーダル群 ==================== -->
+  <!-- コース追加/編集 -->
+  <div class="modal-bg" id="courseModal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title" id="courseModalTitle">コースを追加</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('courseModal')">閉じる</button>
+      </div>
+      <input type="hidden" id="editCourseId">
+      <div class="field">
+        <label for="courseTitleInput">コース名</label>
+        <input type="text" id="courseTitleInput" class="input" placeholder="例: 趣味・映画トーク">
+      </div>
+      <div class="field">
+        <label for="courseDescInput">説明</label>
+        <input type="text" id="courseDescInput" class="input" placeholder="例: 好きな作品や感想を英語で話す練習">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveCourse()">保存する</button>
+    </div>
+  </div>
+
+  <!-- レッスン手動追加/編集 -->
+  <div class="modal-bg" id="lessonEditModal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title" id="lessonEditTitle">レッスンを編集</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('lessonEditModal')">閉じる</button>
+      </div>
+      <input type="hidden" id="editLessonCourseId">
+      <input type="hidden" id="editLessonId">
+      <div class="field">
+        <label for="leTitleInput">レッスン名</label>
+        <input type="text" id="leTitleInput" class="input" placeholder="例: カフェでの注文">
+      </div>
+      <div class="field">
+        <label for="leDescInput">概要</label>
+        <input type="text" id="leDescInput" class="input" placeholder="例: ドリンクのサイズやテイクアウトを伝える">
+      </div>
+      <div class="field">
+        <label for="lePhrasesInput">キーフレーズ（1行に「英語 | 日本語訳 | ポイント」の形式）</label>
+        <textarea id="lePhrasesInput" class="textarea" style="min-height:110px;" placeholder="Could I get an iced latte? | アイスラテをください | Can Iより少し丁寧"></textarea>
+      </div>
+      <div class="field">
+        <label for="leScenarioInput">Step 3 実践会話のシチュエーション</label>
+        <input type="text" id="leScenarioInput" class="input" placeholder="例: あなたはカフェの店員です。お客さんの注文を聞いてください。">
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-danger btn-sm" id="btnDelLesson" style="display:none;" onclick="deleteEditedLesson()">削除</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="saveEditedLesson()">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AIレッスン自動作成 -->
+  <div class="modal-bg" id="aiLessonModal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title">✨ AIでレッスン自動作成</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('aiLessonModal')">閉じる</button>
+      </div>
+      <div class="field">
+        <label for="aiLessonCourseSelect">追加先コース</label>
+        <select id="aiLessonCourseSelect" class="select"></select>
+      </div>
+      <div class="field">
+        <label for="aiLessonTopicInput">学びたいトピック・場面</label>
+        <input type="text" id="aiLessonTopicInput" class="input" placeholder="例: 美容院で髪型を伝える / 海外の友達と映画の話をする">
+      </div>
+      <div class="field">
+        <label for="aiLessonLevelSelect">レベル</label>
+        <select id="aiLessonLevelSelect" class="select">
+          <option value="初級">初級（中学英語）</option>
+          <option value="中級" selected>中級（自然な日常表現）</option>
+          <option value="上級">上級（ネイティブ表現）</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" id="btnGenAiLesson" onclick="generateAiLesson()">✨ 3ステップレッスンを作成</button>
+    </div>
+  </div>
+
+  <!-- AI音読フレーズ生成 -->
+  <div class="modal-bg" id="aiReadModal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title">✨ AIで音読フレーズ生成</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('aiReadModal')">閉じる</button>
+      </div>
+      <div class="field">
+        <label for="aiReadTopicInput">テーマ・シチュエーション</label>
+        <input type="text" id="aiReadTopicInput" class="input" placeholder="例: 仕事の雑談 / ジムでの会話 / 空港の入国審査">
+      </div>
+      <button class="btn btn-primary btn-full" id="btnGenAiRead" onclick="generateAiReadPack()">✨ 5フレーズを生成</button>
+    </div>
+  </div>
+
+  <!-- クイック着せ替え -->
+  <div class="modal-bg" id="themeModal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title">🎨 着せ替えを選択</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('themeModal')">閉じる</button>
+      </div>
+      <div class="theme-grid" id="modalThemeGrid"></div>
+    </div>
+  </div>
+
+  <!-- リセット確認 -->
+  <div class="modal-bg" id="resetModal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title" style="color:var(--bad);">カリキュラムを初期化しますか？</h2>
+      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin:0 0 14px; line-height:1.5;">
+        学習ルートを初期状態（日常会話・旅行・ビジネス）に戻します。APIキーとマイフレーズ帳は保持されます。
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn btn-secondary" onclick="closeModal('resetModal')">キャンセル</button>
+        <button class="btn btn-danger" onclick="confirmResetCurriculum()">初期化する</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. 着せ替えテーマ定義 (5種類・インラインSVG)
+       ========================================================= */
+    const THEMES = {
+      dark: {
+        id: 'dark', name: 'ダーク（標準）', desc: 'ディープネイビー＆シアン',
+        bg: '#05070c', previewBg: '#0e1422', tagline: '声に出して自然に身につける',
+        svg: `<svg viewBox="0 0 48 48" width="32" height="32"><defs><linearGradient id="gSpD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect x="19" y="8" width="10" height="19" rx="5" fill="url(#gSpD)"/><path d="M13 23 A11 11 0 0 0 35 23" fill="none" stroke="url(#gSpD)" stroke-width="3.5" stroke-linecap="round"/><line x1="24" y1="34" x2="24" y2="41" stroke="url(#gSpD)" stroke-width="3.5" stroke-linecap="round"/></svg>`
+      },
+      chiikawa: {
+        id: 'chiikawa', name: 'ちいかわ', desc: 'パステルピンク',
+        bg: '#FFF5F8', previewBg: '#FFE3EE', tagline: 'なんとかなれーッ！ ✨',
+        svg: `<svg viewBox="0 0 48 48" width="34" height="34"><circle cx="15" cy="14" r="5.5" fill="#FFF" stroke="#5A4049" stroke-width="2.2"/><circle cx="33" cy="14" r="5.5" fill="#FFF" stroke="#5A4049" stroke-width="2.2"/><ellipse cx="24" cy="27" rx="15" ry="13.5" fill="#FFF" stroke="#5A4049" stroke-width="2.2"/><circle cx="19" cy="24.5" r="2" fill="#4A333B"/><circle cx="29" cy="24.5" r="2" fill="#4A333B"/><ellipse cx="14.5" cy="28" rx="2.8" ry="1.8" fill="#FF9EC0" opacity="0.85"/><ellipse cx="33.5" cy="28" rx="2.8" ry="1.8" fill="#FF9EC0" opacity="0.85"/><path d="M21.5 28.5 Q24 30.8 26.5 28.5" fill="none" stroke="#4A333B" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      },
+      usagi: {
+        id: 'usagi', name: 'ちいかわ（うさぎ）', desc: 'バターイエロー',
+        bg: '#FFFBE6', previewBg: '#FFF1B8', tagline: 'ヤハ！ ウラ！ 英語話そ！ ⭐',
+        svg: `<svg viewBox="0 0 48 48" width="34" height="34"><ellipse cx="18" cy="12" rx="3.8" ry="9.5" transform="rotate(-8 18 12)" fill="#FFEFA8" stroke="#5C442B" stroke-width="2.1"/><ellipse cx="30" cy="12" rx="3.8" ry="9.5" transform="rotate(8 30 12)" fill="#FFEFA8" stroke="#5C442B" stroke-width="2.1"/><ellipse cx="18" cy="12.5" rx="1.7" ry="5.5" transform="rotate(-8 18 12.5)" fill="#FFB3C6"/><ellipse cx="30" cy="12.5" rx="1.7" ry="5.5" transform="rotate(8 30 12.5)" fill="#FFB3C6"/><ellipse cx="24" cy="30" rx="14" ry="12" fill="#FFEFA8" stroke="#5C442B" stroke-width="2.2"/><circle cx="19" cy="28" r="2" fill="#473524"/><circle cx="29" cy="28" r="2" fill="#473524"/><path d="M21 31.2 Q22.5 33 24 31.2 Q25.5 33 27 31.2" fill="none" stroke="#473524" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      },
+      pompom: {
+        id: 'pompom', name: 'ポムポムプリン', desc: 'カスタード＆ブラウン',
+        bg: '#FFF6CC', previewBg: '#FFE899', tagline: 'のんびり英会話しよう♪ 🍮',
+        svg: `<svg viewBox="0 0 48 48" width="34" height="34"><ellipse cx="10.5" cy="27" rx="5" ry="9" transform="rotate(18 10.5 27)" fill="#FFE07D" stroke="#5A3316" stroke-width="2.1"/><ellipse cx="37.5" cy="27" rx="5" ry="9" transform="rotate(-18 37.5 27)" fill="#FFE07D" stroke="#5A3316" stroke-width="2.1"/><ellipse cx="24" cy="28.5" rx="14.5" ry="12" fill="#FFE07D" stroke="#5A3316" stroke-width="2.2"/><ellipse cx="24" cy="15.5" rx="10.5" ry="4.5" fill="#6B3E1E" stroke="#4A2810" stroke-width="1.8"/><line x1="24" y1="9.5" x2="24" y2="12" stroke="#4A2810" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.8" cy="27.5" r="1.9" fill="#4A2E19"/><circle cx="29.2" cy="27.5" r="1.9" fill="#4A2E19"/><path d="M21.5 30.2 Q22.8 31.8 24 30.2 Q25.2 31.8 26.5 30.2" fill="none" stroke="#4A2E19" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      },
+      violet: {
+        id: 'violet', name: 'ディープ・バイオレット', desc: 'ネオンパープル',
+        bg: '#0a0716', previewBg: '#1a1536', tagline: '集中してスピーキングを磨く',
+        svg: `<svg viewBox="0 0 48 48" width="32" height="32"><defs><linearGradient id="gSpV" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs><circle cx="24" cy="24" r="17" fill="none" stroke="url(#gSpV)" stroke-width="4"/><path d="M27 13 A11 11 0 1 0 35 28 A8.5 8.5 0 1 1 27 13 Z" fill="url(#gSpV)"/></svg>`
+      }
+    };
+
+    /* =========================================================
+       2. 初期カリキュラム（日常会話を最優先・編集可能）
+       ========================================================= */
+    const DEFAULT_CURRICULUM = [
+      {
+        id: 'u_daily',
+        title: '日常会話（Daily Conversation）',
+        desc: '毎日使える自然なあいさつ・注文・誘い・リアクション',
+        lessons: [
+          {
+            id: 'l_d1', title: 'あいさつと近況トーク', desc: 'How are you? 以外の自然な声かけと返し方',
+            phrases: [
+              { en: "How's it going?", ja: '調子はどう？', tip: 'How are you? よりカジュアルで毎日一番よく使われます。' },
+              { en: "I've been pretty busy lately.", ja: '最近けっこう忙しくて。', tip: 'lately（最近）を付けると自然な近況報告になります。' },
+              { en: "What are you up to today?", ja: '今日は何してるの？', tip: 'up to 〜 で「〜している・予定している」の意味。' },
+              { en: "Nothing much, just relaxing.", ja: '特に何もないよ、のんびりしてる。', tip: '予定がないときの定番フレーズ。' }
+            ],
+            scenario: 'You are a friendly coworker meeting the user at the office kitchen in the morning. Start with a casual greeting and ask how they have been.'
+          },
+          {
+            id: 'l_d2', title: 'カフェ・お店での自然な注文', desc: 'スムーズに頼んでスマートに会計する表現',
+            phrases: [
+              { en: "Could I get an iced latte, please?", ja: 'アイスラテを1ついただけますか？', tip: 'Could I get 〜? はカフェやレストランで最も自然です。' },
+              { en: "For here or to go?", ja: '店内でお召し上がりですか、お持ち帰りですか？', tip: '店員さんの定番フレーズ。For here / To go で返します。' },
+              { en: "Do you have any recommendations?", ja: '何かおすすめはありますか？', tip: '迷ったときに会話も広がる便利な一言。' },
+              { en: "That's all, thank you.", ja: '以上で大丈夫です、ありがとう。', tip: '注文の締めくくりにそのまま使えます。' }
+            ],
+            scenario: 'You are a friendly barista at a cozy coffee shop. Greet the customer and take their order naturally.'
+          },
+          {
+            id: 'l_d3', title: '予定を聞く・誘う・断る', desc: '友達との約束を気持ちよくやり取りする',
+            phrases: [
+              { en: "Are you free this weekend?", ja: '今週末って空いてる？', tip: '予定を聞くときの基本フレーズ。' },
+              { en: "Sounds great, count me in!", ja: 'いいね、私も混ぜて！', tip: 'count me in は「参加するよ！」の定番。' },
+              { en: "Maybe next time, I already have plans.", ja: 'また今度ね、もう予定があって。', tip: '角を立てずに優しく断る表現です。' },
+              { en: "Let's catch up soon.", ja: 'また近いうちに話そうね。', tip: 'しばらく会えていない相手への締めの一言。' }
+            ],
+            scenario: 'You are a close friend texting/talking to the user about hanging out this weekend. Invite them to grab dinner or coffee.'
+          },
+          {
+            id: 'l_d4', title: '相槌と感想を自然に伝える', desc: '会話が止まらなくなるリアクション表現',
+            phrases: [
+              { en: "That makes total sense.", ja: 'すごく納得したよ。', tip: 'I understand. より会話らしく共感を示せます。' },
+              { en: "No way, really?", ja: 'うそ、本当に？', tip: '驚いたときの自然なリアクション。' },
+              { en: "I'm really into cooking lately.", ja: '最近料理にすごくハマってるんだ。', tip: 'be into 〜 で「〜にハマっている」。' },
+              { en: "I totally agree with you.", ja: '完全に同感だよ。', tip: 'totally を入れると気持ちよく賛成できます。' }
+            ],
+            scenario: 'You are a friend chatting about hobbies and weekend stories. Share something surprising and ask what the user is into lately.'
+          }
+        ]
+      },
+      {
+        id: 'u_travel',
+        title: '旅行英会話（Travel English）',
+        desc: '空港・ホテル・買い物で困らない実践表現',
+        lessons: [
+          {
+            id: 'l_t1', title: '空港・ホテルのチェックイン', desc: '予約の確認とリクエストをスムーズに伝える',
+            phrases: [
+              { en: "I have a reservation under Tanaka.", ja: '田中という名前で予約しています。', tip: 'under ＋ 苗字 で予約名を伝えられます。' },
+              { en: "Could I check in early?", ja: '早めにチェックインできますか？', tip: '丁寧にお願いする Could I 〜? を活用。' },
+              { en: "Where is the boarding gate?", ja: '搭乗ゲートはどこですか？', tip: '空港で迷ったときの必須フレーズ。' }
+            ],
+            scenario: 'You are a polite hotel receptionist. Welcome the guest and help them check in.'
+          },
+          {
+            id: 'l_t2', title: '道案内・ショッピング', desc: '行き方を尋ねる・試着や支払いをする',
+            phrases: [
+              { en: "Excuse me, how do I get to the station?", ja: 'すみません、駅へはどう行けばいいですか？', tip: 'how do I get to 〜? は道案内の王道。' },
+              { en: "Can I try this on?", ja: 'これを試着してもいいですか？', tip: 'try 〜 on で「試着する」。' },
+              { en: "Do you take credit cards?", ja: 'クレジットカードは使えますか？', tip: 'take で「支払いを受け付ける」の意味になります。' }
+            ],
+            scenario: 'You are a helpful shop staff member in a clothing store. Offer assistance and answer questions about trying items on and payment.'
+          }
+        ]
+      },
+      {
+        id: 'u_work',
+        title: '仕事・ビジネス基礎（Work & Business）',
+        desc: 'オンライン会議や丁寧な依頼で使える表現',
+        lessons: [
+          {
+            id: 'l_w1', title: '会議の開始と確認', desc: 'オンライン会議をスムーズに進める一言',
+            phrases: [
+              { en: "Can you hear me okay?", ja: '私の声はちゃんと聞こえていますか？', tip: 'オンライン会議の冒頭でそのまま使えます。' },
+              { en: "Let's get started.", ja: 'それでは始めましょう。', tip: '会議の進行を切り出す定番フレーズ。' },
+              { en: "Just to make sure, you mean Friday?", ja: '念のため確認ですが、金曜日ということですか？', tip: '認識違いを防ぐのにとても便利です。' }
+            ],
+            scenario: 'You are a colleague joining an online project meeting. Check audio and briefly discuss the schedule for this week.'
+          },
+          {
+            id: 'l_w2', title: '丁寧な依頼と調整', desc: '相手を気遣いながらお願い・日程調整する',
+            phrases: [
+              { en: "Could you take a look at this?", ja: 'こちらに目を通していただけますか？', tip: 'check より柔らかく自然なビジネス表現。' },
+              { en: "Would tomorrow afternoon work for you?", ja: '明日の午後はご都合いかがでしょうか？', tip: 'work for you で「都合がよい」。' },
+              { en: "Thanks for your quick reply.", ja: '迅速なご返信ありがとうございます。', tip: 'メールやチャットでもそのまま使えます。' }
+            ],
+            scenario: 'You are a teammate discussing a document review and scheduling a short follow-up call.'
+          }
+        ]
+      }
+    ];
+
+    const PRESET_READ_PACKS = {
+      p_greet: {
+        title: 'プリセット: 日常あいさつ',
+        items: [
+          { en: "How's it going?", ja: '調子はどう？' },
+          { en: "Long time no see!", ja: '久しぶり！' },
+          { en: "What have you been up to?", ja: '最近どうしてた？' },
+          { en: "It's been a crazy week.", ja: '今週はすごくバタバタだったよ。' },
+          { en: "Have a great rest of your day.", ja: '残りの一日も良い時間を過ごしてね。' }
+        ]
+      },
+      p_cafe: {
+        title: 'プリセット: カフェ注文',
+        items: [
+          { en: "Could I get a medium iced coffee, please?", ja: 'Mサイズのアイスコーヒーをください。' },
+          { en: "Can I have it with oat milk?", ja: 'オーツミルクに変更できますか？' },
+          { en: "To go, please.", ja: '持ち帰りでお願いします。' },
+          { en: "Could I also get a blueberry muffin?", ja: 'ブルーベリーマフィンも追加できますか？' },
+          { en: "Keep the change, thank you.", ja: 'お釣りは結構です、ありがとう。' }
+        ]
+      },
+      p_react: {
+        title: 'プリセット: 相槌・リアクション',
+        items: [
+          { en: "That sounds amazing!", ja: 'それすごくいいね！' },
+          { en: "I know what you mean.", ja: '言いたいこと分かるよ。' },
+          { en: "Are you serious?", ja: '本気で言ってるの？' },
+          { en: "That's a great point.", ja: 'それはいい視点だね。' },
+          { en: "I hadn't thought of that.", ja: 'それは思いつかなかったよ。' }
+        ]
+      },
+      p_intro: {
+        title: 'プリセット: 自己紹介',
+        items: [
+          { en: "Nice to meet you, I'm from Tokyo.", ja: 'はじめまして、東京出身です。' },
+          { en: "I work in the tech industry.", ja: 'IT業界で働いています。' },
+          { en: "In my free time, I love watching movies.", ja: '休日は映画を観るのが好きです。' },
+          { en: "I'm currently studying English every day.", ja: '今、毎日英語を勉強しています。' },
+          { en: "Please call me by my first name.", ja: '下の名前で呼んでください。' }
+        ]
+      },
+      p_feel: {
+        title: 'プリセット: 感情表現',
+        items: [
+          { en: "I'm so excited about the trip!", ja: '旅行がすごく楽しみ！' },
+          { en: "I'm a little tired today.", ja: '今日は少し疲れてるんだ。' },
+          { en: "That really made my day.", ja: 'おかげで最高の一日になったよ。' },
+          { en: "I'm relieved to hear that.", ja: 'それを聞いて安心したよ。' },
+          { en: "I appreciate your help.", ja: '手伝ってくれて感謝してるよ。' }
+        ]
+      }
+    };
+
+    const CHAT_SCENARIOS = [
+      { id: 'daily', label: '日常雑談', prompt: 'You are a friendly English-speaking friend having a relaxed daily conversation.' },
+      { id: 'cafe', label: 'カフェで注文', prompt: 'You are a friendly barista at a coffee shop taking the user\'s order.' },
+      { id: 'weekend', label: '週末の計画', prompt: 'You are a friend planning a fun weekend hangout together.' },
+      { id: 'travel', label: '海外旅行', prompt: 'You are a helpful local/hotel staff assisting a traveler abroad.' },
+      { id: 'work', label: '仕事の雑談', prompt: 'You are a friendly coworker chatting before a meeting starts.' },
+      { id: 'interview', label: '英語面接', prompt: 'You are a polite job interviewer conducting a casual English interview.' },
+      { id: 'custom', label: 'カスタム', prompt: '' }
+    ];
+
+    const CALL_SCENARIOS = {
+      friend: { name: 'Alex', avatar: '🧑‍🦱', label: '友達と日常トーク', prompt: 'You are Alex, a warm friend calling the user to catch up about their day.' },
+      cafe: { name: 'Emma', avatar: '☕', label: 'カフェ・レストラン予約', prompt: 'You are Emma, a restaurant host answering a phone call for a dinner reservation.' },
+      hotel: { name: 'Chris', avatar: '🏨', label: 'ホテルフロント', prompt: 'You are Chris at a hotel front desk answering a guest\'s phone inquiry.' },
+      coach: { name: 'Sarah', avatar: '🎓', label: '英語コーチと雑談', prompt: 'You are Sarah, an encouraging English speaking coach chatting on the phone.' }
+    };
+
+    /* =========================================================
+       3. 状態管理
+       ========================================================= */
+    const STORAGE_KEY = 'speak_pro_v1_state';
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      api: { key: '', endpoint: 'aistudio', model: 'gemini-3.5-flash-lite' },
+      settings: { voiceName: '', speechRate: 1.0, level: '中級', autoSpeak: true, showJa: true },
+      curriculum: JSON.parse(JSON.stringify(DEFAULT_CURRICULUM)),
+      completedLessons: {},
+      phrasebook: [],
+      customReadPacks: {}
+    };
+
+    let state = loadState();
+    let lastDiagText = '';
+    let availableVoices = [];
+
+    // 音読モード状態
+    let readState = { packId: 'p_greet', index: 0, blurred: false, recording: false };
+    // 自由会話状態
+    let freeChat = { scenarioId: 'daily', customPrompt: '', messages: [], recording: false };
+    // レッスン実行状態
+    let activeLesson = { courseId: null, lessonId: null, step: 1, drillIdx: 0, chatMessages: [], hitGoals: {}, recording: false };
+    // 電話モード状態
+    let callState = {
+      active: false, scenarioKey: 'friend', customPrompt: '',
+      timerSec: 0, timerId: null, status: 'idle',
+      showSub: true, showJa: true, handsfree: true,
+      history: [], lastAiText: '', currentTranscript: ''
+    };
+
+    // 共有SpeechRecognition管理
+    let activeRec = null;
+    let speechSafetyTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...p,
+          api: { ...DEFAULT_STATE.api, ...(p.api || {}) },
+          settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* =========================================================
+       4. ユーティリティ & iOS Safari 音声制御
+       ========================================================= */
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function stopAllRecognition() {
+      if (activeRec) {
+        try { activeRec.onend = null; activeRec.abort(); } catch (e) {}
+        activeRec = null;
+      }
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return;
+      const enVoices = voices.filter(v => /^en/i.test(v.lang));
+      enVoices.sort((a, b) => {
+        const score = v => (/enhanced|premium|siri|samantha/i.test(v.name) ? 2 : 0) + (/en-US/i.test(v.lang) ? 1 : 0);
+        return score(b) - score(a);
+      });
+      availableVoices = enVoices.length ? enVoices : voices;
+      const sel = document.getElementById('voiceSelect');
+      if (sel) {
+        sel.innerHTML = `<option value="">自動（おすすめ英語音声）</option>` +
+          availableVoices.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${v.lang})</option>`).join('');
+        sel.value = state.settings.voiceName || '';
+      }
+    }
+
+    function speakEn(text, customRate = null, onDone = null) {
+      const clean = String(text || '').trim();
+      if (!clean || !('speechSynthesis' in window)) {
+        if (onDone) onDone();
+        return;
+      }
+      stopAllRecognition();
+      clearTimeout(speechSafetyTimer);
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      const utt = new SpeechSynthesisUtterance(clean);
+      utt.lang = 'en-US';
+      utt.rate = customRate || Number(state.settings.speechRate) || 1.0;
+
+      if (availableVoices.length) {
+        const chosen = state.settings.voiceName
+          ? availableVoices.find(v => v.name === state.settings.voiceName)
+          : availableVoices[0];
+        if (chosen) utt.voice = chosen;
+      }
+
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(speechSafetyTimer);
+        if (onDone) onDone();
+      };
+      utt.onend = finish;
+      utt.onerror = finish;
+      // iOS Safariでonendが発火しない場合の安全タイムアウト
+      const estMs = Math.max(2500, Math.min(25000, clean.length * 95 / utt.rate + 2000));
+      speechSafetyTimer = setTimeout(finish, estMs);
+      try { window.speechSynthesis.speak(utt); } catch (e) { finish(); }
+    }
+
+    function startSpeechRecognition({ onInterim, onFinal, onEnd, onError }) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('このブラウザは音声認識非対応です（テキスト入力をご利用ください）');
+        if (onError) onError('unsupported');
+        return null;
+      }
+      stopAllRecognition();
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = true;
+      rec.continuous = false;
+      let finalStr = '';
+
+      rec.onresult = e => {
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalStr += t + ' ';
+          else interim += t;
+        }
+        if (onInterim) onInterim((finalStr + interim).trim());
+      };
+      rec.onerror = e => { if (onError) onError(e.error); };
+      rec.onend = () => {
+        if (activeRec === rec) activeRec = null;
+        if (onFinal && finalStr.trim()) onFinal(finalStr.trim());
+        if (onEnd) onEnd(finalStr.trim());
+      };
+      activeRec = rec;
+      try { rec.start(); } catch (e) { if (onError) onError(e); }
+      return rec;
+    }
+
+    function compareWords(target, spoken) {
+      const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).filter(Boolean);
+      const tWords = String(target || '').trim().split(/\s+/);
+      const sSet = new Set(norm(spoken));
+      let hit = 0;
+      const html = tWords.map(rawW => {
+        const cleanW = rawW.toLowerCase().replace(/[^a-z0-9']/g, '');
+        if (!cleanW) return escapeHtml(rawW);
+        if (sSet.has(cleanW)) {
+          hit++;
+          return `<span class="w-ok">${escapeHtml(rawW)}</span>`;
+        }
+        return `<span class="w-miss">${escapeHtml(rawW)}</span>`;
+      }).join(' ');
+      const total = tWords.filter(w => w.replace(/[^a-z0-9']/gi, '')).length || 1;
+      return { html, score: Math.round((hit / total) * 100) };
+    }
+
+    /* =========================================================
+       5. Gemini API 通信 (AQ. & AIza 両対応 + 詳細エラー診断)
+       ========================================================= */
+    function buildApiEndpoints(key, mode, model) {
+      const studioUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const vertexUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const mask = u => u.replace(/key=[^&]+/, 'key=***MASKED***');
+
+      if (mode === 'vertex') return [{ name: 'Vertex AI', url: vertexUrl, maskedUrl: mask(vertexUrl) }];
+      if (mode === 'auto') {
+        const isAq = key.startsWith('AQ.');
+        return isAq
+          ? [{ name: 'Vertex AI', url: vertexUrl, maskedUrl: mask(vertexUrl) }, { name: 'Google AI Studio (フォールバック)', url: studioUrl, maskedUrl: mask(studioUrl) }]
+          : [{ name: 'Google AI Studio', url: studioUrl, maskedUrl: mask(studioUrl) }, { name: 'Vertex AI (フォールバック)', url: vertexUrl, maskedUrl: mask(vertexUrl) }];
+      }
+      return [
+        { name: 'Google AI Studio (優先)', url: studioUrl, maskedUrl: mask(studioUrl) },
+        { name: 'Vertex AI (フォールバック)', url: vertexUrl, maskedUrl: mask(vertexUrl) }
+      ];
+    }
+
+    function getErrorHint(status) {
+      if (status === 'NETWORK') return '通信エラーです。インターネット接続を確認してください。';
+      if (status === 400) return 'HTTP 400: APIキーの形式または入力内容に問題があります。';
+      if (status === 401 || status === 403) return `HTTP ${status}: 認証エラーです。エンドポイントを「Google AI Studio（優先・推奨）」にしてお試しください。`;
+      if (status === 404) return 'HTTP 404: モデル名が見つかりません。使用モデルを「gemini-3.5-flash-lite」にしてお試しください。';
+      if (status === 429) return 'HTTP 429: 利用回数制限に達しました。1分ほど待ってから再試行してください。';
+      return `HTTP ${status}: エラーが発生しました。詳細ログを確認してください。`;
+    }
+
+    async function callGemini(promptText) {
+      const key = (state.api.key || '').replace(/\s+/g, '').trim();
+      if (!key) {
+        throw { hint: 'APIキーが未設定です。「設定」タブで AQ. または AIza キーを保存してください。', log: 'APIキー未設定' };
+      }
+      const model = state.api.model || 'gemini-3.5-flash-lite';
+      const mode = state.api.endpoint || 'aistudio';
+      const keyType = key.startsWith('AQ.') ? 'AQ.キー' : key.startsWith('AIza') ? 'AIzaキー' : 'その他';
+      const maskedKey = key.length > 10 ? `${key.slice(0, 6)}...${key.slice(-4)} (${key.length}文字)` : '***';
+      const endpoints = buildApiEndpoints(key, mode, model);
+      const attempts = [];
+
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }] })
+          });
+          const raw = await res.text();
+          let json = null;
+          try { json = JSON.parse(raw); } catch (_) {}
+          if (res.ok) {
+            const text = json?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+            return { text, model };
+          }
+          attempts.push({ name: ep.name, url: ep.maskedUrl, status: res.status, message: json?.error?.message || raw.slice(0, 300), raw: raw.slice(0, 600) });
+        } catch (err) {
+          attempts.push({ name: ep.name, url: ep.maskedUrl, status: 'NETWORK', message: err?.message || String(err), raw: String(err) });
+        }
+      }
+      const last = attempts[attempts.length - 1] || { status: 'UNKNOWN' };
+      const lines = [
+        `[日時] ${new Date().toLocaleString('ja-JP')}`,
+        `[キー判定] ${keyType} / ${maskedKey}`,
+        `[エンドポイント] ${mode}`,
+        `[モデル] ${model}`,
+        `--- 試行履歴 (${attempts.length}件) ---`
+      ];
+      attempts.forEach((a, i) => lines.push(`#${i + 1} ${a.name}`, `  URL: ${a.url}`, `  HTTP Status: ${a.status}`, `  Message: ${a.message}`, `  Raw: ${a.raw}`));
+      throw { hint: getErrorHint(last.status), log: lines.join('\n') };
+    }
+
+    function extractJsonFromText(text) {
+      const cleaned = String(text || '').replace(/```json\s*/gi, '').replace(/```/g, '').trim();
+      const sObj = cleaned.indexOf('{'), sArr = cleaned.indexOf('[');
+      let start = -1;
+      if (sArr !== -1 && (sObj === -1 || sArr < sObj)) start = sArr;
+      else start = sObj;
+      if (start === -1) throw new Error('JSON形式が見つかりません');
+      const end = cleaned[start] === '[' ? cleaned.lastIndexOf(']') : cleaned.lastIndexOf('}');
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+
+    /* =========================================================
+       6. 着せ替え & ナビゲーション
+       ========================================================= */
+    function applyTheme(themeId, notify = false) {
+      const t = THEMES[themeId] || THEMES.dark;
+      state.theme = t.id;
+      document.documentElement.dataset.theme = t.id;
+      document.documentElement.style.backgroundColor = t.bg;
+      document.body.style.backgroundColor = t.bg;
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', t.bg);
+      document.getElementById('headerMascot').innerHTML = t.svg;
+      document.getElementById('headerTagline').textContent = t.tagline;
+      saveState();
+      renderThemePickers();
+      if (notify) showToast(`着せ替えを「${t.name}」に変更しました`);
+    }
+
+    function renderThemePickers() {
+      const html = Object.values(THEMES).map(t => `
+        <button class="theme-card ${state.theme === t.id ? 'active' : ''}" onclick="selectTheme('${t.id}')">
+          <div class="theme-preview-icon" style="background:${t.previewBg};">${t.svg}</div>
+          <div style="font-size:13px; font-weight:800;">${t.name}</div>
+          <div style="font-size:10px; color:var(--text-sub);">${t.desc}</div>
+        </button>
+      `).join('');
+      document.getElementById('settingsThemeGrid').innerHTML = html;
+      document.getElementById('modalThemeGrid').innerHTML = html;
+    }
+
+    function selectTheme(id) {
+      applyTheme(id, true);
+      closeModal('themeModal');
+    }
+
+    function switchTab(tab) {
+      stopAllRecognition();
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (tab === 'read') renderReadPackSelect();
+      if (tab === 'settings') renderPhrasebook();
+    }
+
+    /* =========================================================
+       7. TAB 1: 学習ルート（編集・追加・並べ替え・AI生成）
+       ========================================================= */
+    function renderCurriculum() {
+      let total = 0, done = 0;
+      state.curriculum.forEach(c => c.lessons.forEach(l => {
+        total++;
+        if (state.completedLessons[l.id]) done++;
+      }));
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('routeProgressSub').textContent = `${done} / ${total} レッスン完了`;
+      document.getElementById('routeProgressPct').textContent = `${pct}%`;
+      document.getElementById('routeProgressFill').style.width = `${pct}%`;
+
+      const container = document.getElementById('curriculumContainer');
+      container.innerHTML = state.curriculum.map((course, idx) => `
+        <div class="unit-card">
+          <div class="unit-header">
+            <div style="min-width:0;">
+              <span class="unit-badge">UNIT ${idx + 1}</span>
+              <h3 class="unit-title">${escapeHtml(course.title)}</h3>
+              <div class="unit-desc">${escapeHtml(course.desc)}</div>
+            </div>
+            <div class="unit-tools">
+              <button class="mini-icon-btn" onclick="moveCourse(${idx}, -1)" title="上へ">↑</button>
+              <button class="mini-icon-btn" onclick="moveCourse(${idx}, 1)" title="下へ">↓</button>
+              <button class="mini-icon-btn" onclick="openCourseModal('${course.id}')" title="編集">✎</button>
+              <button class="mini-icon-btn del" onclick="deleteCourse('${course.id}')" title="削除">✕</button>
+            </div>
+          </div>
+          <div class="lesson-list">
+            ${course.lessons.map((l, lIdx) => {
+              const isDone = Boolean(state.completedLessons[l.id]);
+              const preview = l.phrases && l.phrases[0] ? l.phrases[0].en : l.desc;
+              return `
+                <div class="lesson-row ${isDone ? 'done' : ''}">
+                  <div class="lesson-status-dot" onclick="openLesson('${course.id}', '${l.id}')">${isDone ? '✓' : lIdx + 1}</div>
+                  <div class="lesson-main" onclick="openLesson('${course.id}', '${l.id}')">
+                    <div class="lesson-name">${escapeHtml(l.title)}</div>
+                    <div class="lesson-preview">${escapeHtml(preview)}</div>
+                  </div>
+                  <button class="mini-icon-btn" onclick="openLessonEditModal('${course.id}', '${l.id}')" title="レッスン編集">✎</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <button class="btn btn-secondary btn-xs btn-full" style="margin-top:10px;" onclick="openLessonEditModal('${course.id}', null)">
+            ＋ このコースにレッスンを手動追加
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function moveCourse(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= state.curriculum.length) return;
+      const tmp = state.curriculum[idx];
+      state.curriculum[idx] = state.curriculum[target];
+      state.curriculum[target] = tmp;
+      saveState();
+      renderCurriculum();
+    }
+
+    function openCourseModal(courseId = null) {
+      if (courseId) {
+        const c = state.curriculum.find(x => x.id === courseId);
+        if (!c) return;
+        document.getElementById('courseModalTitle').textContent = 'コースを編集';
+        document.getElementById('editCourseId').value = c.id;
+        document.getElementById('courseTitleInput').value = c.title;
+        document.getElementById('courseDescInput').value = c.desc || '';
+      } else {
+        document.getElementById('courseModalTitle').textContent = 'コースを追加';
+        document.getElementById('editCourseId').value = '';
+        document.getElementById('courseTitleInput').value = '';
+        document.getElementById('courseDescInput').value = '';
+      }
+      openModal('courseModal');
+    }
+
+    function saveCourse() {
+      const id = document.getElementById('editCourseId').value;
+      const title = document.getElementById('courseTitleInput').value.trim();
+      const desc = document.getElementById('courseDescInput').value.trim();
+      if (!title) { showToast('コース名を入力してください'); return; }
+      if (id) {
+        const c = state.curriculum.find(x => x.id === id);
+        if (c) { c.title = title; c.desc = desc; }
+      } else {
+        state.curriculum.push({ id: 'u_' + Date.now(), title, desc, lessons: [] });
+      }
+      saveState();
+      closeModal('courseModal');
+      renderCurriculum();
+      showToast('コースを保存しました');
+    }
+
+    function deleteCourse(courseId) {
+      state.curriculum = state.curriculum.filter(c => c.id !== courseId);
+      saveState();
+      renderCurriculum();
+      showToast('コースを削除しました');
+    }
+
+    function openLessonEditModal(courseId, lessonId = null) {
+      document.getElementById('editLessonCourseId').value = courseId;
+      document.getElementById('editLessonId').value = lessonId || '';
+      const delBtn = document.getElementById('btnDelLesson');
+      if (lessonId) {
+        const course = state.curriculum.find(c => c.id === courseId);
+        const l = course?.lessons.find(x => x.id === lessonId);
+        if (!l) return;
+        document.getElementById('lessonEditTitle').textContent = 'レッスンを編集';
+        document.getElementById('leTitleInput').value = l.title;
+        document.getElementById('leDescInput').value = l.desc || '';
+        document.getElementById('lePhrasesInput').value = (l.phrases || []).map(p => `${p.en} | ${p.ja} | ${p.tip || ''}`).join('\n');
+        document.getElementById('leScenarioInput').value = l.scenario || '';
+        delBtn.style.display = 'inline-flex';
+      } else {
+        document.getElementById('lessonEditTitle').textContent = 'レッスンを手動追加';
+        document.getElementById('leTitleInput').value = '';
+        document.getElementById('leDescInput').value = '';
+        document.getElementById('lePhrasesInput').value = '';
+        document.getElementById('leScenarioInput').value = '';
+        delBtn.style.display = 'none';
+      }
+      openModal('lessonEditModal');
+    }
+
+    function saveEditedLesson() {
+      const courseId = document.getElementById('editLessonCourseId').value;
+      const lessonId = document.getElementById('editLessonId').value;
+      const title = document.getElementById('leTitleInput').value.trim();
+      const desc = document.getElementById('leDescInput').value.trim();
+      const scenario = document.getElementById('leScenarioInput').value.trim() || `Practice a natural English conversation about: ${title}`;
+      const rawPhrases = document.getElementById('lePhrasesInput').value.trim().split(/\r?\n/).filter(Boolean);
+      const phrases = rawPhrases.map(line => {
+        const parts = line.split('|').map(s => s.trim());
+        return { en: parts[0] || '', ja: parts[1] || '', tip: parts[2] || '' };
+      }).filter(p => p.en);
+
+      if (!title || !phrases.length) { showToast('レッスン名とフレーズを1つ以上入力してください'); return; }
+      const course = state.curriculum.find(c => c.id === courseId);
+      if (!course) return;
+
+      if (lessonId) {
+        const l = course.lessons.find(x => x.id === lessonId);
+        if (l) { l.title = title; l.desc = desc; l.phrases = phrases; l.scenario = scenario; }
+      } else {
+        course.lessons.push({ id: 'l_' + Date.now(), title, desc, phrases, scenario });
+      }
+      saveState();
+      closeModal('lessonEditModal');
+      renderCurriculum();
+      showToast('レッスンを保存しました');
+    }
+
+    function deleteEditedLesson() {
+      const courseId = document.getElementById('editLessonCourseId').value;
+      const lessonId = document.getElementById('editLessonId').value;
+      const course = state.curriculum.find(c => c.id === courseId);
+      if (course) course.lessons = course.lessons.filter(l => l.id !== lessonId);
+      saveState();
+      closeModal('lessonEditModal');
+      renderCurriculum();
+      showToast('レッスンを削除しました');
+    }
+
+    function openAiLessonModal() {
+      const sel = document.getElementById('aiLessonCourseSelect');
+      sel.innerHTML = state.curriculum.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('');
+      document.getElementById('aiLessonTopicInput').value = '';
+      openModal('aiLessonModal');
+    }
+
+    async function generateAiLesson() {
+      const courseId = document.getElementById('aiLessonCourseSelect').value;
+      const topic = document.getElementById('aiLessonTopicInput').value.trim();
+      const level = document.getElementById('aiLessonLevelSelect').value;
+      if (!topic) { showToast('学びたいトピックを入力してください'); return; }
+      const btn = document.getElementById('btnGenAiLesson');
+      btn.disabled = true;
+      btn.textContent = '✨ AIがレッスンを作成中...';
+      try {
+        const prompt = `あなたは英会話カリキュラム作成のプロです。以下のトピックで${level}向けの英会話レッスンを1つ作成し、JSONのみで出力してください。
+トピック: ${topic}
+出力形式:
+{
+  "title": "日本語のレッスン名",
+  "desc": "短い説明（日本語）",
+  "phrases": [
+    {"en": "自然な英語フレーズ", "ja": "日本語訳", "tip": "使い方のコツ（日本語）"}
+  ],
+  "scenario": "Roleplay system instruction in English for AI partner"
+}
+※phrasesは必ず4〜5個作成してください。`;
+        const res = await callGemini(prompt);
+        const data = extractJsonFromText(res.text);
+        if (!data.title || !Array.isArray(data.phrases) || !data.phrases.length) throw new Error('生成形式不正');
+        const course = state.curriculum.find(c => c.id === courseId) || state.curriculum[0];
+        course.lessons.push({
+          id: 'l_ai_' + Date.now(),
+          title: data.title,
+          desc: data.desc || topic,
+          phrases: data.phrases.slice(0, 6),
+          scenario: data.scenario || `Roleplay about ${topic}`
+        });
+        saveState();
+        closeModal('aiLessonModal');
+        renderCurriculum();
+        showToast(`レッスン「${data.title}」を追加しました！`);
+      } catch (err) {
+        showToast(err.hint || 'AI生成に失敗しました（設定タブでAPIキーを確認）');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ 3ステップレッスンを作成';
+      }
+    }
+
+    /* =========================================================
+       8. 3ステップ レッスン実行フロー
+       ========================================================= */
+    function getActiveLessonObj() {
+      const c = state.curriculum.find(x => x.id === activeLesson.courseId);
+      return c ? c.lessons.find(l => l.id === activeLesson.lessonId) : null;
+    }
+
+    function openLesson(courseId, lessonId) {
+      activeLesson = { courseId, lessonId, step: 1, drillIdx: 0, chatMessages: [], hitGoals: {}, recording: false };
+      const l = getActiveLessonObj();
+      if (!l) return;
+      document.getElementById('loTitle').textContent = l.title;
+      document.getElementById('lessonOverlay').classList.add('open');
+      switchLessonStep(1);
+    }
+
+    function closeLessonOverlay() {
+      stopAllRecognition();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('lessonOverlay').classList.remove('open');
+      renderCurriculum();
+    }
+
+    function completeCurrentLesson() {
+      if (activeLesson.lessonId) {
+        state.completedLessons[activeLesson.lessonId] = true;
+        saveState();
+        showToast('🎉 レッスンを完了しました！');
+      }
+      closeLessonOverlay();
+    }
+
+    function switchLessonStep(step) {
+      stopAllRecognition();
+      activeLesson.step = step;
+      [1, 2, 3].forEach(n => document.getElementById(`stepTab${n}`).classList.toggle('active', n === step));
+      if (step === 1) renderLessonStep1();
+      else if (step === 2) renderLessonStep2();
+      else renderLessonStep3();
+    }
+
+    function renderLessonStep1() {
+      const l = getActiveLessonObj();
+      const body = document.getElementById('lessonStepBody');
+      body.innerHTML = `<p style="font-size:12px; color:var(--text-sub); margin:0 0 12px;">${escapeHtml(l.desc)}</p>` +
+        l.phrases.map((p, i) => `
+          <div class="phrase-card">
+            <div class="phrase-en">${escapeHtml(p.en)}</div>
+            <div class="phrase-ja">${escapeHtml(p.ja)}</div>
+            ${p.tip ? `<div class="phrase-tip">💡 ${escapeHtml(p.tip)}</div>` : ''}
+            <div style="display:flex; gap:6px; margin-top:10px;">
+              <button class="btn btn-secondary btn-xs" onclick="speakEn('${escapeHtml(p.en).replace(/'/g, "\\'")}', 1.0)">🔊 通常</button>
+              <button class="btn btn-secondary btn-xs" onclick="speakEn('${escapeHtml(p.en).replace(/'/g, "\\'")}', 0.75)">🐢 ゆっくり</button>
+              <button class="btn btn-secondary btn-xs" onclick="savePhrase('${escapeHtml(p.en).replace(/'/g, "\\'")}', '${escapeHtml(p.ja).replace(/'/g, "\\'")}', '${escapeHtml(p.tip || '').replace(/'/g, "\\'")}')">⭐ 保存</button>
+            </div>
+          </div>
+        `).join('');
+      document.getElementById('lessonStepFooter').innerHTML = `
+        <button class="btn btn-primary btn-full" onclick="switchLessonStep(2)">Step 2: 音読ドリルへ進む ▶</button>
+      `;
+    }
+
+    function renderLessonStep2() {
+      const l = getActiveLessonObj();
+      const p = l.phrases[activeLesson.drillIdx] || l.phrases[0];
+      const pct = Math.round(((activeLesson.drillIdx + 1) / l.phrases.length) * 100);
+      document.getElementById('lessonStepBody').innerHTML = `
+        <div style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:var(--text-sub);">
+            <span>音読ドリル ${activeLesson.drillIdx + 1} / ${l.phrases.length}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-rail"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+        <div class="card">
+          <div class="read-target-box">
+            <div class="read-ja">${escapeHtml(p.ja)}</div>
+            <div class="read-en" id="ldTargetEn">${escapeHtml(p.en)}</div>
+          </div>
+          <div style="display:flex; gap:6px; justify-content:center; margin-top:10px;">
+            <button class="btn btn-secondary btn-sm" onclick="speakEn('${escapeHtml(p.en).replace(/'/g, "\\'")}', 1.0)">🔊 お手本</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakEn('${escapeHtml(p.en).replace(/'/g, "\\'")}', 0.75)">🐢 ゆっくり</button>
+          </div>
+          <button class="big-mic-btn" id="ldMicBtn" onclick="toggleLessonDrillMic()">🎙</button>
+          <div style="text-align:center; font-size:12px; font-weight:800; color:var(--text-sub);" id="ldMicStatus">タップして声に出してみよう</div>
+          <div id="ldResult" style="display:none; margin-top:10px; padding:10px; border-radius:10px; background:var(--bg-elevated); font-size:13px;"></div>
+        </div>
+      `;
+      const isLast = activeLesson.drillIdx >= l.phrases.length - 1;
+      document.getElementById('lessonStepFooter').innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-secondary" onclick="stepLessonDrill(-1)" ${activeLesson.drillIdx === 0 ? 'disabled' : ''}>◀ 前へ</button>
+          ${isLast
+            ? `<button class="btn btn-primary" onclick="switchLessonStep(3)">Step 3: 実践会話へ ▶</button>`
+            : `<button class="btn btn-primary" onclick="stepLessonDrill(1)">次のフレーズ ▶</button>`}
+        </div>
+      `;
+    }
+
+    function stepLessonDrill(delta) {
+      const l = getActiveLessonObj();
+      const next = activeLesson.drillIdx + delta;
+      if (next >= 0 && next < l.phrases.length) {
+        activeLesson.drillIdx = next;
+        renderLessonStep2();
+      }
+    }
+
+    function toggleLessonDrillMic() {
+      const l = getActiveLessonObj();
+      const p = l.phrases[activeLesson.drillIdx];
+      const btn = document.getElementById('ldMicBtn');
+      const status = document.getElementById('ldMicStatus');
+      if (activeRec) { stopAllRecognition(); btn.classList.remove('recording'); status.textContent = '停止しました'; return; }
+      btn.classList.add('recording');
+      status.textContent = '聴いています...';
+      startSpeechRecognition({
+        onInterim: t => { status.textContent = t || '聴いています...'; },
+        onFinal: t => {
+          const cmp = compareWords(p.en, t);
+          document.getElementById('ldTargetEn').innerHTML = cmp.html;
+          const res = document.getElementById('ldResult');
+          res.style.display = 'block';
+          res.innerHTML = `<b>一致率 ${cmp.score}%</b><br>認識: ${escapeHtml(t)}`;
+        },
+        onEnd: () => { btn.classList.remove('recording'); status.textContent = 'タップして再挑戦できます'; }
+      });
+    }
+
+    function renderLessonStep3() {
+      const l = getActiveLessonObj();
+      if (!activeLesson.chatMessages.length) {
+        activeLesson.chatMessages.push({
+          role: 'ai',
+          en: `Hi! Let's practice "${l.title}". Try using the key phrases above whenever you can!`,
+          ja: `こんにちは！「${l.title}」の実践会話を始めましょう。上の目標フレーズを使ってみてくださいね！`
+        });
+      }
+      const goalsHtml = l.phrases.map((p, i) => `
+        <div class="goal-item ${activeLesson.hitGoals[i] ? 'hit' : ''}">
+          <span>${activeLesson.hitGoals[i] ? '✅' : '⬜'}</span>
+          <span>${escapeHtml(p.en)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('lessonStepBody').innerHTML = `
+        <div class="goal-bar">
+          <div style="font-size:11px; font-weight:900; color:var(--accent); margin-bottom:4px;">🎯 目標フレーズ（使うと自動チェック）</div>
+          ${goalsHtml}
+        </div>
+        <div class="chat-list" id="lessonChatList">
+          ${activeLesson.chatMessages.map(m => renderChatBubbleHtml(m)).join('')}
+        </div>
+        <div class="hint-box" id="lessonHintBox">
+          <div style="font-size:11px; font-weight:900; color:var(--accent);">💡 返答ヒント</div>
+          <div id="lessonHintList"></div>
+        </div>
+      `;
+      document.getElementById('lessonStepFooter').innerHTML = `
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <button class="btn btn-secondary btn-xs" onclick="fetchLessonHint()">💡 ヒント</button>
+          <button class="btn btn-secondary btn-xs" style="margin-left:auto;" onclick="completeCurrentLesson()">✅ レッスン完了にする</button>
+        </div>
+        <div class="chat-composer" style="margin-top:0;">
+          <button class="btn btn-secondary" id="lessonMicBtn" style="min-width:44px; padding:0;" onclick="toggleLessonChatMic()">🎙</button>
+          <input type="text" id="lessonChatInput" class="input" placeholder="英語で返答を入力...">
+          <button class="btn btn-primary" id="btnLessonSend" onclick="sendLessonChat()">送信</button>
+        </div>
+      `;
+      const body = document.getElementById('lessonStepBody');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function toggleLessonChatMic() {
+      const btn = document.getElementById('lessonMicBtn');
+      if (activeRec) { stopAllRecognition(); btn.textContent = '🎙'; return; }
+      btn.textContent = '⏹';
+      startSpeechRecognition({
+        onInterim: t => { document.getElementById('lessonChatInput').value = t; },
+        onEnd: () => { btn.textContent = '🎙'; }
+      });
+    }
+
+    async function sendLessonChat() {
+      const inp = document.getElementById('lessonChatInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      const l = getActiveLessonObj();
+      inp.value = '';
+
+      // 目標フレーズの自動チェック
+      const normText = text.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+      l.phrases.forEach((p, idx) => {
+        const words = p.en.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 2);
+        const hits = words.filter(w => normText.includes(w)).length;
+        if (words.length && hits / words.length >= 0.6) activeLesson.hitGoals[idx] = true;
+      });
+
+      const userMsg = { role: 'user', en: text, correction: null };
+      activeLesson.chatMessages.push(userMsg);
+      renderLessonStep3();
+
+      const btn = document.getElementById('btnLessonSend');
+      if (btn) { btn.disabled = true; btn.textContent = '...'; }
+      try {
+        const hist = activeLesson.chatMessages.slice(-6).map(m => `${m.role === 'user' ? 'User' : 'AI'}: ${m.en}`).join('\n');
+        const prompt = `Scenario: ${l.scenario}
+Level: ${state.settings.level}
+Conversation:
+${hist}
+Reply naturally in English (1-2 short sentences), provide Japanese translation, and evaluate the user's last sentence.
+Return JSON ONLY:
+{"replyEn":"...","replyJa":"...","isNatural":true,"naturalEn":"...","explanationJa":"..."}`;
+        const res = await callGemini(prompt);
+        const d = extractJsonFromText(res.text);
+        userMsg.correction = { isNatural: Boolean(d.isNatural), naturalEn: d.naturalEn || text, explanationJa: d.explanationJa || '' };
+        activeLesson.chatMessages.push({ role: 'ai', en: d.replyEn || 'Great job!', ja: d.replyJa || '' });
+        renderLessonStep3();
+        if (state.settings.autoSpeak && d.replyEn) speakEn(d.replyEn);
+      } catch (err) {
+        showToast(err.hint || 'AI応答に失敗しました');
+      } finally {
+        const b = document.getElementById('btnLessonSend');
+        if (b) { b.disabled = false; b.textContent = '送信'; }
+      }
+    }
+
+    async function fetchLessonHint() {
+      const l = getActiveLessonObj();
+      const box = document.getElementById('lessonHintBox');
+      const list = document.getElementById('lessonHintList');
+      box.classList.add('show');
+      list.innerHTML = '<div style="font-size:12px; color:var(--text-sub); padding:6px;">ヒントを作成中...</div>';
+      try {
+        const lastAi = [...activeLesson.chatMessages].reverse().find(m => m.role === 'ai')?.en || '';
+        const prompt = `The AI said: "${lastAi}". Target phrases: ${l.phrases.map(p => p.en).join(' / ')}.
+Give 3 short natural English reply ideas with Japanese translations. Return JSON array ONLY:
+[{"en":"...","ja":"..."}]`;
+        const res = await callGemini(prompt);
+        const arr = extractJsonFromText(res.text);
+        list.innerHTML = arr.slice(0, 3).map(h => `
+          <div class="hint-item">
+            <div style="font-weight:800; font-size:13px;">${escapeHtml(h.en)}</div>
+            <div style="font-size:11px; color:var(--text-sub);">${escapeHtml(h.ja)}</div>
+            <div style="display:flex; gap:6px; margin-top:5px;">
+              <button class="btn btn-secondary btn-xs" onclick="speakEn('${escapeHtml(h.en).replace(/'/g, "\\'")}')">🔊</button>
+              <button class="btn btn-primary btn-xs" onclick="document.getElementById('lessonChatInput').value='${escapeHtml(h.en).replace(/'/g, "\\'")}'; document.getElementById('lessonHintBox').classList.remove('show');">入力にセット</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        list.innerHTML = '<div style="font-size:12px; color:var(--bad);">ヒント取得に失敗しました</div>';
+      }
+    }
+
+    /* =========================================================
+       9. TAB 2: 音読ドリル
+       ========================================================= */
+    function getAllReadPacks() {
+      const packs = { ...PRESET_READ_PACKS, ...(state.customReadPacks || {}) };
+      state.curriculum.forEach(c => c.lessons.forEach(l => {
+        packs[`lesson_${l.id}`] = { title: `ルート: ${l.title}`, items: l.phrases };
+      }));
+      return packs;
+    }
+
+    function renderReadPackSelect() {
+      const packs = getAllReadPacks();
+      const sel = document.getElementById('readPackSelect');
+      sel.innerHTML = Object.keys(packs).map(id => `<option value="${id}">${escapeHtml(packs[id].title)}</option>`).join('');
+      if (!packs[readState.packId]) readState.packId = 'p_greet';
+      sel.value = readState.packId;
+      renderReadCard();
+    }
+
+    function selectReadPack(id) {
+      readState.packId = id;
+      readState.index = 0;
+      renderReadCard();
+    }
+
+    function renderReadCard() {
+      const packs = getAllReadPacks();
+      const pack = packs[readState.packId] || PRESET_READ_PACKS.p_greet;
+      const item = pack.items[readState.index] || pack.items[0];
+      document.getElementById('readProgressLabel').textContent = `${readState.index + 1} / ${pack.items.length}`;
+      document.getElementById('readJaText').textContent = item.ja;
+      const enEl = document.getElementById('readEnText');
+      enEl.textContent = item.en;
+      enEl.classList.toggle('blurred', readState.blurred);
+      document.getElementById('readResultBox').style.display = 'none';
+      document.getElementById('readFallbackInput').value = '';
+    }
+
+    function toggleReadBlur() {
+      readState.blurred = !readState.blurred;
+      document.getElementById('readEnText').classList.toggle('blurred', readState.blurred);
+      document.getElementById('btnToggleBlur').textContent = readState.blurred ? '英文を表示する' : '英文を隠す (シャドーイング)';
+    }
+
+    function playReadModel(rate) {
+      const pack = getAllReadPacks()[readState.packId];
+      const item = pack?.items[readState.index];
+      if (item) speakEn(item.en, rate);
+    }
+
+    function stepReadIndex(delta) {
+      const pack = getAllReadPacks()[readState.packId];
+      if (!pack) return;
+      readState.index = (readState.index + delta + pack.items.length) % pack.items.length;
+      renderReadCard();
+    }
+
+    function toggleReadMic() {
+      const pack = getAllReadPacks()[readState.packId];
+      const item = pack?.items[readState.index];
+      const btn = document.getElementById('readMicBtn');
+      const status = document.getElementById('readMicStatus');
+      if (activeRec) { stopAllRecognition(); btn.classList.remove('recording'); status.textContent = '停止しました'; return; }
+      btn.classList.add('recording');
+      status.textContent = '聴いています... 声に出して読んでください';
+      startSpeechRecognition({
+        onInterim: t => { status.textContent = t || '聴いています...'; },
+        onFinal: t => applyReadEvaluation(item.en, t),
+        onEnd: () => { btn.classList.remove('recording'); status.textContent = 'タップしてもう一度挑戦'; }
+      });
+    }
+
+    function evaluateReadFallback() {
+      const val = document.getElementById('readFallbackInput').value.trim();
+      if (!val) return;
+      const item = getAllReadPacks()[readState.packId]?.items[readState.index];
+      if (item) applyReadEvaluation(item.en, val);
+    }
+
+    function applyReadEvaluation(target, spoken) {
+      const cmp = compareWords(target, spoken);
+      const enEl = document.getElementById('readEnText');
+      enEl.classList.remove('blurred');
+      enEl.innerHTML = cmp.html;
+      document.getElementById('readResultBox').style.display = 'block';
+      document.getElementById('readAccuracyBadge').textContent = `一致率 ${cmp.score}%`;
+      document.getElementById('readTranscriptText').textContent = spoken;
+    }
+
+    function saveCurrentReadToPhrasebook() {
+      const item = getAllReadPacks()[readState.packId]?.items[readState.index];
+      if (item) savePhrase(item.en, item.ja, '音読ドリルより保存');
+    }
+
+    async function generateAiReadPack() {
+      const topic = document.getElementById('aiReadTopicInput').value.trim();
+      if (!topic) { showToast('テーマを入力してください'); return; }
+      const btn = document.getElementById('btnGenAiRead');
+      btn.disabled = true;
+      btn.textContent = '✨ 生成中...';
+      try {
+        const prompt = `「${topic}」の場面でよく使う自然な英語フレーズを5つ作成してください（レベル: ${state.settings.level}）。
+JSON配列のみで返してください: [{"en":"...","ja":"..."}]`;
+        const res = await callGemini(prompt);
+        const arr = extractJsonFromText(res.text);
+        if (!Array.isArray(arr) || !arr.length) throw new Error('empty');
+        const id = 'ai_read_' + Date.now();
+        state.customReadPacks[id] = { title: `AI生成: ${topic}`, items: arr.slice(0, 6) };
+        saveState();
+        readState.packId = id;
+        readState.index = 0;
+        closeModal('aiReadModal');
+        renderReadPackSelect();
+        showToast('音読パックを作成しました！');
+      } catch (e) {
+        showToast(e.hint || 'AI生成に失敗しました');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ 5フレーズを生成';
+      }
+    }
+
+    /* =========================================================
+       10. TAB 3: 自由会話＆添削
+       ========================================================= */
+    function renderChatScenarioChips() {
+      document.getElementById('chatScenarioChips').innerHTML = CHAT_SCENARIOS.map(s => `
+        <button class="chip-btn ${freeChat.scenarioId === s.id ? 'active' : ''}" onclick="selectFreeChatScenario('${s.id}')">${s.label}</button>
+      `).join('');
+      document.getElementById('customChatBox').style.display = freeChat.scenarioId === 'custom' ? 'block' : 'none';
+    }
+
+    function selectFreeChatScenario(id) {
+      freeChat.scenarioId = id;
+      renderChatScenarioChips();
+      if (id !== 'custom') resetFreeChat();
+    }
+
+    function applyCustomChatScenario() {
+      const val = document.getElementById('customChatPrompt').value.trim();
+      if (!val) { showToast('シチュエーションを入力してください'); return; }
+      freeChat.customPrompt = val;
+      resetFreeChat();
+      showToast('カスタム設定で会話を開始しました');
+    }
+
+    function resetFreeChat() {
+      const sc = CHAT_SCENARIOS.find(s => s.id === freeChat.scenarioId) || CHAT_SCENARIOS[0];
+      freeChat.messages = [{
+        role: 'ai',
+        en: `Hi there! Let's start our "${sc.label}" chat. How's it going today?`,
+        ja: `こんにちは！「${sc.label}」の英会話を始めましょう。今日の調子はどうですか？`
+      }];
+      document.getElementById('freeHintBox').classList.remove('show');
+      renderFreeChatMessages();
+    }
+
+    function renderChatBubbleHtml(m) {
+      if (m.role === 'ai') {
+        return `
+          <div class="msg-wrap ai">
+            <div class="bubble">
+              <div>${escapeHtml(m.en)}</div>
+              ${state.settings.showJa && m.ja ? `<div class="bubble-ja">${escapeHtml(m.ja)}</div>` : ''}
+              <div style="margin-top:6px;">
+                <button class="btn btn-secondary btn-xs" onclick="speakEn('${escapeHtml(m.en).replace(/'/g, "\\'")}')">🔊 再生</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      const c = m.correction;
+      return `
+        <div class="msg-wrap user">
+          <div class="bubble">${escapeHtml(m.en)}</div>
+          ${c ? `
+            <div class="correction-card">
+              <span class="corr-badge ${c.isNatural ? 'ok' : 'tip'}">${c.isNatural ? 'そのまま自然！✨' : 'もっと自然な表現💡'}</span>
+              <div class="corr-natural">${escapeHtml(c.naturalEn)}</div>
+              <div class="corr-exp">${escapeHtml(c.explanationJa)}</div>
+              <div style="display:flex; gap:6px; margin-top:6px;">
+                <button class="btn btn-secondary btn-xs" onclick="speakEn('${escapeHtml(c.naturalEn).replace(/'/g, "\\'")}')">🔊 聞く</button>
+                <button class="btn btn-secondary btn-xs" onclick="savePhrase('${escapeHtml(c.naturalEn).replace(/'/g, "\\'")}', '${escapeHtml(c.explanationJa).replace(/'/g, "\\'")}', '自由会話の添削より')">⭐ 保存</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderFreeChatMessages() {
+      const el = document.getElementById('freeChatList');
+      el.innerHTML = freeChat.messages.map(m => renderChatBubbleHtml(m)).join('');
+    }
+
+    function toggleFreeChatMic() {
+      const btn = document.getElementById('freeMicBtn');
+      if (activeRec) { stopAllRecognition(); btn.textContent = '🎙'; return; }
+      btn.textContent = '⏹';
+      startSpeechRecognition({
+        onInterim: t => { document.getElementById('freeChatInput').value = t; },
+        onEnd: () => { btn.textContent = '🎙'; }
+      });
+    }
+
+    async function sendFreeChatMessage() {
+      const inp = document.getElementById('freeChatInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      document.getElementById('freeHintBox').classList.remove('show');
+
+      const userMsg = { role: 'user', en: text, correction: null };
+      freeChat.messages.push(userMsg);
+      renderFreeChatMessages();
+
+      const btn = document.getElementById('btnFreeSend');
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        const sc = CHAT_SCENARIOS.find(s => s.id === freeChat.scenarioId);
+        const sys = freeChat.scenarioId === 'custom' ? freeChat.customPrompt : (sc?.prompt || '');
+        const hist = freeChat.messages.slice(-8).map(m => `${m.role === 'user' ? 'User' : 'AI'}: ${m.en}`).join('\n');
+        const prompt = `Roleplay: ${sys}
+Level: ${state.settings.level}
+Conversation:
+${hist}
+1. Reply naturally in English (1-2 short sentences) + Japanese translation.
+2. Evaluate the user's last message: set isNatural=true if already natural, otherwise provide naturalEn and a concise Japanese explanation.
+Return JSON ONLY:
+{"replyEn":"...","replyJa":"...","isNatural":false,"naturalEn":"...","explanationJa":"..."}`;
+        const res = await callGemini(prompt);
+        const d = extractJsonFromText(res.text);
+        userMsg.correction = { isNatural: Boolean(d.isNatural), naturalEn: d.naturalEn || text, explanationJa: d.explanationJa || '' };
+        freeChat.messages.push({ role: 'ai', en: d.replyEn || 'Nice!', ja: d.replyJa || '' });
+        renderFreeChatMessages();
+        if (state.settings.autoSpeak && d.replyEn) speakEn(d.replyEn);
+      } catch (err) {
+        showToast(err.hint || 'AI通信エラー（設定タブを確認してください）');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送信';
+      }
+    }
+
+    async function fetchFreeChatHints() {
+      const box = document.getElementById('freeHintBox');
+      const list = document.getElementById('freeHintList');
+      box.classList.add('show');
+      list.innerHTML = '<div style="font-size:12px; color:var(--text-sub); padding:6px;">ヒントを作成中...</div>';
+      try {
+        const lastAi = [...freeChat.messages].reverse().find(m => m.role === 'ai')?.en || '';
+        const prompt = `In an English conversation, the partner just said: "${lastAi}".
+Suggest 3 natural reply options for a ${state.settings.level} learner. Return JSON array ONLY:
+[{"en":"...","ja":"..."}]`;
+        const res = await callGemini(prompt);
+        const arr = extractJsonFromText(res.text);
+        list.innerHTML = arr.slice(0, 3).map(h => `
+          <div class="hint-item">
+            <div style="font-weight:800; font-size:13px;">${escapeHtml(h.en)}</div>
+            <div style="font-size:11px; color:var(--text-sub);">${escapeHtml(h.ja)}</div>
+            <div style="display:flex; gap:6px; margin-top:5px;">
+              <button class="btn btn-secondary btn-xs" onclick="speakEn('${escapeHtml(h.en).replace(/'/g, "\\'")}')">🔊</button>
+              <button class="btn btn-primary btn-xs" onclick="document.getElementById('freeChatInput').value='${escapeHtml(h.en).replace(/'/g, "\\'")}'; document.getElementById('freeHintBox').classList.remove('show');">入力にセット</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        list.innerHTML = '<div style="font-size:12px; color:var(--bad);">ヒント取得に失敗しました</div>';
+      }
+    }
+
+    async function fetchFreeChatSummary() {
+      const userLines = freeChat.messages.filter(m => m.role === 'user');
+      if (!userLines.length) { showToast('まずは1回以上会話してみてください'); return; }
+      const btn = document.getElementById('btnFreeSummary');
+      btn.disabled = true;
+      btn.textContent = '作成中...';
+      try {
+        const log = freeChat.messages.map(m => `${m.role}: ${m.en}`).join('\n');
+        const prompt = `以下の英会話ログの総評を日本語で簡潔にまとめてください（①良かった点 ②改善ポイント ③覚えておきたい表現2つ）。\n${log}`;
+        const res = await callGemini(prompt);
+        freeChat.messages.push({ role: 'ai', en: '📊 Session Summary', ja: res.text });
+        renderFreeChatMessages();
+      } catch (e) {
+        showToast(e.hint || '総評の作成に失敗しました');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📊 会話の総評';
+      }
+    }
+
+    /* =========================================================
+       11. TAB 4: 電話風ハンズフリーモード
+       ========================================================= */
+    function toggleCallCustomInput() {
+      const val = document.getElementById('callScenarioSelect').value;
+      document.getElementById('callCustomField').style.display = val === 'custom' ? 'block' : 'none';
+    }
+
+    function setCallUiState(st, label) {
+      callState.status = st;
+      const scr = document.getElementById('callActiveScreen');
+      scr.dataset.state = st;
+      document.getElementById('callStateBadge').textContent = label;
+      const btn = document.getElementById('callTalkBtn');
+      btn.classList.toggle('listening', st === 'listening');
+      if (st === 'listening') btn.textContent = '⏹ 話し終えて送信';
+      else if (st === 'thinking') btn.textContent = '考え中...';
+      else if (st === 'speaking') btn.textContent = 'AIが話しています...（タップで中断して話す）';
+      else btn.textContent = '🎙 タップして話す';
+    }
+
+    function startPhoneCall() {
+      const key = document.getElementById('callScenarioSelect').value;
+      const sc = CALL_SCENARIOS[key] || { name: 'AI Partner', avatar: '📞', label: document.getElementById('callCustomInput').value.trim() || 'カスタム通話', prompt: document.getElementById('callCustomInput').value.trim() || 'Have a natural phone call in English.' };
+      callState = {
+        active: true, scenarioKey: key, prompt: sc.prompt,
+        timerSec: 0, timerId: null, status: 'idle',
+        showSub: document.getElementById('swCallSub').classList.contains('on'),
+        showJa: document.getElementById('swCallJa').classList.contains('on'),
+        handsfree: document.getElementById('swCallHandsfree').classList.contains('on'),
+        history: [], lastAiText: '', currentTranscript: ''
+      };
+
+      document.getElementById('callCallerName').textContent = sc.name;
+      document.getElementById('callAvatarIcon').textContent = sc.avatar;
+      document.getElementById('callScenarioLabel').textContent = sc.label;
+      document.getElementById('callSetupCard').style.display = 'none';
+      document.getElementById('callSummaryCard').style.display = 'none';
+      document.getElementById('callActiveScreen').classList.add('active');
+      document.getElementById('callSubtitlesBox').style.display = callState.showSub ? 'block' : 'none';
+      document.getElementById('callHintOverlay').style.display = 'none';
+
+      callState.timerId = setInterval(() => {
+        callState.timerSec++;
+        const m = String(Math.floor(callState.timerSec / 60)).padStart(2, '0');
+        const s = String(callState.timerSec % 60).padStart(2, '0');
+        document.getElementById('callTimer').textContent = `${m}:${s}`;
+      }, 1000);
+
+      const greetingEn = `Hello! This is ${sc.name}. How are you doing today?`;
+      const greetingJa = `もしもし！${sc.name}です。今日の調子はどうですか？`;
+      callState.history.push({ role: 'ai', en: greetingEn, ja: greetingJa });
+      callState.lastAiText = greetingEn;
+      renderCallSubtitles();
+      setCallUiState('speaking', '話しています...');
+      speakEn(greetingEn, null, () => {
+        if (!callState.active) return;
+        if (callState.handsfree) startCallListening();
+        else setCallUiState('idle', '待機中');
+      });
+    }
+
+    function renderCallSubtitles() {
+      const box = document.getElementById('callSubtitlesBox');
+      box.innerHTML = callState.history.map(h => `
+        <div style="margin-bottom:8px;">
+          <b style="color:${h.role === 'ai' ? 'var(--accent)' : 'var(--ok)'};">${h.role === 'ai' ? 'AI' : 'You'}:</b>
+          <span>${escapeHtml(h.en)}</span>
+          ${callState.showJa && h.ja ? `<div style="font-size:11px; color:var(--text-sub);">${escapeHtml(h.ja)}</div>` : ''}
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function toggleCallMicAction() {
+      if (!callState.active) return;
+      if (callState.status === 'listening') {
+        const captured = callState.currentTranscript.trim();
+        stopAllRecognition();
+        if (captured) sendCallTurn(captured);
+        else setCallUiState('idle', '待機中（もう一度タップ）');
+        return;
+      }
+      if (callState.status === 'speaking') {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      startCallListening();
+    }
+
+    function startCallListening() {
+      if (!callState.active) return;
+      callState.currentTranscript = '';
+      setCallUiState('listening', '聴いています...');
+      startSpeechRecognition({
+        onInterim: t => {
+          callState.currentTranscript = t;
+          document.getElementById('callStateBadge').textContent = t ? `聴いています: ${t.slice(0, 28)}` : '聴いています...';
+        },
+        onFinal: t => {
+          if (callState.active && callState.status === 'listening' && t) {
+            sendCallTurn(t);
+          }
+        },
+        onEnd: () => {
+          if (callState.active && callState.status === 'listening') {
+            setCallUiState('idle', '待機中（タップして話す）');
+          }
+        }
+      });
+    }
+
+    async function sendCallTurn(userText) {
+      if (!callState.active) return;
+      callState.history.push({ role: 'user', en: userText, ja: '' });
+      renderCallSubtitles();
+      setCallUiState('thinking', '考え中...');
+      try {
+        const hist = callState.history.slice(-8).map(h => `${h.role}: ${h.en}`).join('\n');
+        const prompt = `Phone call roleplay: ${callState.prompt}
+Level: ${state.settings.level}
+Conversation:
+${hist}
+Reply naturally as on a phone call (1-2 short spoken sentences). Return JSON ONLY:
+{"replyEn":"...","replyJa":"..."}`;
+        const res = await callGemini(prompt);
+        if (!callState.active) return;
+        const d = extractJsonFromText(res.text);
+        const en = d.replyEn || "I see! Tell me more.";
+        callState.history.push({ role: 'ai', en, ja: d.replyJa || '' });
+        callState.lastAiText = en;
+        renderCallSubtitles();
+        setCallUiState('speaking', '話しています...');
+        speakEn(en, null, () => {
+          if (!callState.active) return;
+          if (callState.handsfree) startCallListening();
+          else setCallUiState('idle', '待機中');
+        });
+      } catch (err) {
+        showToast(err.hint || '通話中のAI通信に失敗しました');
+        setCallUiState('idle', '待機中');
+      }
+    }
+
+    function toggleCallLiveSub() {
+      callState.showSub = !callState.showSub;
+      document.getElementById('callSubtitlesBox').style.display = callState.showSub ? 'block' : 'none';
+    }
+    function toggleCallLiveJa() {
+      callState.showJa = !callState.showJa;
+      renderCallSubtitles();
+    }
+    function replayLastCallAi() {
+      if (callState.lastAiText) speakEn(callState.lastAiText);
+    }
+
+    async function fetchCallHint() {
+      const box = document.getElementById('callHintOverlay');
+      box.style.display = 'block';
+      box.innerHTML = '💡 ヒントを取得中...';
+      try {
+        const prompt = `On a phone call, partner said: "${callState.lastAiText}". Give 2 short spoken reply ideas with Japanese. JSON ONLY: [{"en":"...","ja":"..."}]`;
+        const res = await callGemini(prompt);
+        const arr = extractJsonFromText(res.text);
+        box.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:4px;"><b>💡 言ってみよう</b><button class="btn btn-secondary btn-xs" onclick="this.parentElement.parentElement.style.display='none'">✕</button></div>` +
+          arr.slice(0, 2).map(x => `<div style="margin-top:4px;"><b>${escapeHtml(x.en)}</b><br><span style="color:var(--text-sub);">${escapeHtml(x.ja)}</span></div>`).join('');
+      } catch (e) {
+        box.innerHTML = 'ヒント取得に失敗しました';
+      }
+    }
+
+    async function endPhoneCall() {
+      callState.active = false;
+      clearInterval(callState.timerId);
+      stopAllRecognition();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('callActiveScreen').classList.remove('active');
+      document.getElementById('callSummaryCard').style.display = 'block';
+      document.getElementById('callSummaryMeta').textContent = `通話時間: ${document.getElementById('callTimer').textContent}`;
+
+      const userTurns = callState.history.filter(h => h.role === 'user');
+      const content = document.getElementById('callSummaryContent');
+      if (!userTurns.length) {
+        content.innerHTML = '<div style="font-size:13px; color:var(--text-sub);">発話記録がありませんでした。</div>';
+        return;
+      }
+      content.innerHTML = '<div style="font-size:13px; color:var(--accent);">✨ AIが通話内容をまとめて添削中...</div>';
+      try {
+        const prompt = `以下の電話英会話でのユーザー発言をまとめて添削してください。JSON配列のみで出力:
+[{"original":"元の発言","natural":"より自然な英語表現","ja":"日本語の短い解説"}]
+ユーザー発言:
+${userTurns.map((u, i) => `${i + 1}. ${u.en}`).join('\n')}`;
+        const res = await callGemini(prompt);
+        const arr = extractJsonFromText(res.text);
+        content.innerHTML = arr.map(item => `
+          <div class="phrase-card">
+            <div style="font-size:11px; color:var(--text-sub);">あなた: ${escapeHtml(item.original)}</div>
+            <div class="phrase-en" style="font-size:15px; margin-top:4px; color:var(--ok);">✨ ${escapeHtml(item.natural)}</div>
+            <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">${escapeHtml(item.ja)}</div>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button class="btn btn-secondary btn-xs" onclick="speakEn('${escapeHtml(item.natural).replace(/'/g, "\\'")}')">🔊 聞く</button>
+              <button class="btn btn-secondary btn-xs" onclick="savePhrase('${escapeHtml(item.natural).replace(/'/g, "\\'")}', '${escapeHtml(item.ja).replace(/'/g, "\\'")}', '電話モードの添削より')">⭐ 保存</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        content.innerHTML = '<div style="font-size:13px; color:var(--bad);">まとめて添削に失敗しました（API設定を確認してください）</div>';
+      }
+    }
+
+    function closeCallSummary() {
+      document.getElementById('callSummaryCard').style.display = 'none';
+      document.getElementById('callSetupCard').style.display = 'block';
+    }
+
+    /* =========================================================
+       12. TAB 5: フレーズ帳・Anki Pro連携・設定
+       ========================================================= */
+    function savePhrase(en, ja, note = '') {
+      if (state.phrasebook.some(p => p.en.toLowerCase() === en.toLowerCase())) {
+        showToast('すでにフレーズ帳に保存されています');
+        return;
+      }
+      state.phrasebook.unshift({ id: 'pb_' + Date.now(), en, ja, note });
+      saveState();
+      renderPhrasebook();
+      showToast('⭐ フレーズ帳に保存しました');
+    }
+
+    function deletePhrase(id) {
+      state.phrasebook = state.phrasebook.filter(p => p.id !== id);
+      saveState();
+      renderPhrasebook();
+    }
+
+    function renderPhrasebook() {
+      document.getElementById('phraseCountSub').textContent = `${state.phrasebook.length} 件保存済み（TSVでAnki Proへ一括取込可）`;
+      const el = document.getElementById('phrasebookList');
+      if (!state.phrasebook.length) {
+        el.innerHTML = '<div style="font-size:12px; color:var(--text-sub); text-align:center; padding:12px;">まだ保存されたフレーズはありません。</div>';
+        return;
+      }
+      el.innerHTML = state.phrasebook.map(p => `
+        <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; gap:8px;">
+          <div style="min-width:0;">
+            <div style="font-size:13px; font-weight:800;">${escapeHtml(p.en)}</div>
+            <div style="font-size:11px; color:var(--accent); margin-top:2px;">${escapeHtml(p.ja)}</div>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button class="mini-icon-btn" onclick="speakEn('${escapeHtml(p.en).replace(/'/g, "\\'")}')">🔊</button>
+            <button class="mini-icon-btn del" onclick="deletePhrase('${p.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildAnkiTsv() {
+      return state.phrasebook.map(p => {
+        const c = s => String(s || '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
+        return `${c(p.en)}\t${c(p.ja)}\t${c(p.en)}\t${c(p.ja)}`;
+      }).join('\n');
+    }
+
+    function copyAnkiTsv() {
+      if (!state.phrasebook.length) { showToast('保存されたフレーズがありません'); return; }
+      showToast(copyTextSafe(buildAnkiTsv()) ? 'Anki Pro用TSVをコピーしました！' : 'コピーに失敗しました');
+    }
+
+    function exportAnkiTsvFile() {
+      if (!state.phrasebook.length) { showToast('保存されたフレーズがありません'); return; }
+      const blob = new Blob([buildAnkiTsv()], { type: 'text/tab-separated-values;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `speak-pro-anki-export.tsv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('TSVファイルを書き出しました');
+    }
+
+    function toggleKeyVis() {
+      const inp = document.getElementById('apiKeyInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      document.getElementById('btnToggleKey').textContent = inp.type === 'password' ? '表示' : '隠す';
+    }
+
+    function onModelPresetChange() {
+      const v = document.getElementById('modelSelect').value;
+      if (v !== 'custom') document.getElementById('manualModelInput').value = v;
+    }
+
+    function saveApiSettings(silent = false) {
+      const key = (document.getElementById('apiKeyInput').value || '').replace(/\s+/g, '').trim();
+      const endpoint = document.getElementById('endpointSelect').value || 'aistudio';
+      const manual = (document.getElementById('manualModelInput').value || '').trim();
+      const sel = document.getElementById('modelSelect').value;
+      const model = manual || (sel !== 'custom' ? sel : 'gemini-3.5-flash-lite');
+      state.api = { key, endpoint, model };
+      saveState();
+      if (!silent) showToast('API設定を保存しました');
+    }
+
+    async function testApiConnection() {
+      saveApiSettings(true);
+      document.getElementById('settingsDiag').classList.remove('show');
+      const btn = document.getElementById('btnTestApi');
+      btn.disabled = true;
+      btn.textContent = 'テスト中...';
+      try {
+        const res = await callGemini('Reply with OK only.');
+        showToast(`接続成功 (${res.model})`);
+      } catch (err) {
+        lastDiagText = `${err.hint}\n\n${err.log}`;
+        document.getElementById('settingsDiagHint').textContent = err.hint;
+        document.getElementById('settingsDiagPre').textContent = err.log;
+        document.getElementById('settingsDiag').classList.add('show');
+        showToast('接続失敗（詳細を確認してください）');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '接続テスト';
+      }
+    }
+
+    function copyLastDiag() {
+      if (!lastDiagText) return;
+      showToast(copyTextSafe(lastDiagText) ? 'エラー詳細をコピーしました' : 'コピーに失敗しました');
+    }
+
+    function saveVoiceSettings() {
+      state.settings.voiceName = document.getElementById('voiceSelect').value;
+      state.settings.speechRate = parseFloat(document.getElementById('speechRateSelect').value) || 1.0;
+      state.settings.level = document.getElementById('levelSelect').value;
+      saveState();
+      showToast('音声・学習設定を保存しました');
+    }
+
+    function toggleSettingSwitch(key) {
+      state.settings[key] = !state.settings[key];
+      saveState();
+      renderSettingsUi();
+    }
+
+    function renderSettingsUi() {
+      document.getElementById('apiKeyInput').value = state.api.key || '';
+      document.getElementById('endpointSelect').value = state.api.endpoint || 'aistudio';
+      const presets = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+      document.getElementById('modelSelect').value = presets.includes(state.api.model) ? state.api.model : 'custom';
+      document.getElementById('manualModelInput').value = state.api.model || 'gemini-3.5-flash-lite';
+      document.getElementById('speechRateSelect').value = String(state.settings.speechRate || 1.0);
+      document.getElementById('levelSelect').value = state.settings.level || '中級';
+      document.getElementById('swAutoSpeak').classList.toggle('on', Boolean(state.settings.autoSpeak));
+      document.getElementById('swShowJa').classList.toggle('on', Boolean(state.settings.showJa));
+      renderPhrasebook();
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `speak-pro-backup.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSONバックアップを保存しました');
+    }
+
+    function importJsonBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (!p || !Array.isArray(p.curriculum)) throw new Error('invalid');
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...p };
+          saveState();
+          applyTheme(state.theme, false);
+          renderCurriculum();
+          renderSettingsUi();
+          showToast('バックアップを復元しました');
+        } catch (err) { showToast('JSONの形式が正しくありません'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmResetCurriculum() {
+      state.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+      state.completedLessons = {};
+      saveState();
+      closeModal('resetModal');
+      renderCurriculum();
+      showToast('カリキュラムを初期状態に戻しました');
+    }
+
+    /* =========================================================
+       13. 起動処理
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme, false);
+      renderCurriculum();
+      renderReadPackSelect();
+      renderChatScenarioChips();
+      resetFreeChat();
+      renderSettingsUi();
+
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const sp = document.getElementById('appSplash');
+          if (sp) sp.classList.add('fade-out');
+        }, 240);
+      });
+    });
+  </script>
+</body>
+</html>
